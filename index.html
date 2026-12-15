@@ -3,22 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GoRide — Hi-Fi Interactive Prototype</title>
+  <title>GoRide — Interactive Hi-Fi Prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
-       DESIGN SYSTEM TOKENS (CSS Variables — Enhanced Visual Craft + W12/W13)
+       DESIGN SYSTEM TOKENS (CSS Variables — Fluid Interactive Edition)
        ========================================================================== */
     :root {
-      /* Core Semantic Palette */
       --primary: #0B6E4F;
       --primary-light: #0F8A63;
       --primary-dark: #07523A;
       --primary-subtle: #E8F3EE;
-      --primary-tint: #F2F9F6;
       --text-primary: #1A1A1A;
       --text-secondary: #5F6368;
       --surface: #FFFFFF;
@@ -31,9 +29,8 @@
       --warning-text: #8A5A00;
       --error: #B3261E;
       --error-bg: #FDECEC;
-      --scrim: rgba(0, 0, 0, 0.40);
+      --scrim: rgba(0, 0, 0, 0.42);
 
-      /* Typography */
       --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-display: 'Plus Jakarta Sans', var(--font-family);
       --type-title: 700 24px/32px var(--font-display);
@@ -43,7 +40,6 @@
       --type-small: 400 14px/20px var(--font-family);
       --type-caption: 500 12px/16px var(--font-family);
 
-      /* Spacing (8pt Grid) */
       --space-4: 4px;
       --space-8: 8px;
       --space-12: 12px;
@@ -52,22 +48,21 @@
       --space-32: 32px;
       --space-48: 48px;
 
-      /* Radii */
       --radius-badge: 4px;
-      --radius-card: 10px;
+      --radius-card: 12px;
       --radius-input: 10px;
-      --radius-button: 10px;
-      --radius-sheet: 16px;
+      --radius-button: 12px;
+      --radius-sheet: 20px;
       --radius-pill: 999px;
 
-      /* Shadows */
       --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.12);
       --shadow-primary: 0 6px 18px rgba(11, 110, 79, 0.28);
-      --shadow-sheet: 0 -8px 30px rgba(15, 23, 42, 0.12);
+      --shadow-sheet: 0 -10px 32px rgba(15, 23, 42, 0.14);
 
-      /* Accessibility Sizing */
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
       --min-touch: 44px;
       --min-height: 48px;
     }
@@ -82,26 +77,26 @@
 
     body {
       font-family: var(--font-family);
-      background: #0C1116;
+      background: #0B1015;
       background-image:
-        radial-gradient(60% 50% at 18% 12%, rgba(11, 110, 79, 0.22) 0%, transparent 70%),
-        radial-gradient(50% 45% at 85% 85%, rgba(14, 116, 144, 0.14) 0%, transparent 70%);
+        radial-gradient(60% 50% at 18% 10%, rgba(11, 110, 79, 0.24) 0%, transparent 70%),
+        radial-gradient(50% 45% at 85% 88%, rgba(14, 116, 144, 0.15) 0%, transparent 70%);
       color: #F3F4F6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 16px 40px;
+      padding: 18px 16px 40px;
     }
 
     /* ==========================================================================
-       PRESENTER TOOLBAR (Glassmorphic Dark Stage)
+       PRESENTER BAR
        ========================================================================== */
     .presenter-bar {
       max-width: 980px;
       width: 100%;
-      margin-bottom: 22px;
-      background: rgba(24, 30, 38, 0.78);
+      margin-bottom: 20px;
+      background: rgba(24, 30, 38, 0.8);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -115,78 +110,37 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    .presenter-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .presenter-brand { display: flex; align-items: center; gap: 12px; }
     .presenter-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(135deg, #0F8A63 0%, #0B6E4F 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      color: #FFF; font-family: var(--font-display); font-weight: 800; font-size: 16px;
       box-shadow: 0 4px 14px rgba(11, 110, 79, 0.45);
     }
-    .presenter-title {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 700;
-      color: #FFFFFF;
-      letter-spacing: -0.01em;
-    }
-    .presenter-meta {
-      font-size: 11.5px;
-      color: #94A3B8;
-    }
+    .presenter-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: #FFF; }
+    .presenter-meta { font-size: 11.5px; color: #94A3B8; }
 
-    .screen-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
+    .screen-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .pill-btn {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.09);
       color: #CBD5E1;
       font-family: var(--font-family);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 999px;
+      font-size: 12px; font-weight: 500;
+      padding: 6px 12px; border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.2s var(--spring);
     }
-    .pill-btn:hover {
-      background: rgba(255, 255, 255, 0.11);
-      color: #FFFFFF;
-      transform: translateY(-1px);
-    }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.12); color: #FFF; transform: translateY(-1px); }
     .pill-btn.active {
       background: linear-gradient(135deg, #0F8A63 0%, #0B6E4F 100%);
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #FFFFFF;
-      font-weight: 600;
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #FFF; font-weight: 600;
       box-shadow: 0 4px 12px rgba(11, 110, 79, 0.4);
     }
-    .pill-btn--grid {
-      background: transparent;
-      border-style: dashed;
-      color: #94A3B8;
-    }
-    .pill-btn--grid.active {
-      border-color: #34D399;
-      color: #34D399;
-      background: rgba(16, 185, 129, 0.12);
-    }
+    .pill-btn--grid { background: transparent; border-style: dashed; color: #94A3B8; }
+    .pill-btn--grid.active { border-color: #34D399; color: #34D399; background: rgba(16, 185, 129, 0.12); }
 
     /* ==========================================================================
        WORKSPACE & 360x800 DEVICE FRAME
@@ -206,10 +160,9 @@
       background: var(--surface);
       border-radius: 42px;
       box-shadow:
-        0 32px 72px -12px rgba(0, 0, 0, 0.68),
+        0 34px 76px -14px rgba(0, 0, 0, 0.72),
         0 0 0 9px #181D23,
-        0 0 0 11px rgba(255, 255, 255, 0.12),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        0 0 0 11px rgba(255, 255, 255, 0.12);
       overflow: hidden;
       position: relative;
       display: flex;
@@ -217,1168 +170,587 @@
       flex-shrink: 0;
     }
 
-    /* Subtle Dynamic Island Pill */
     .device-island {
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 78px;
-      height: 20px;
-      background: #111418;
-      border-radius: 999px;
-      z-index: 950;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 6px;
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: 78px; height: 20px; background: #111418; border-radius: 999px;
+      z-index: 950; pointer-events: none; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px;
     }
     .device-island::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #334155, #090D12);
     }
 
-    /* 8pt Grid & 4-Col Guide Overlay */
+    /* 8pt Grid Overlay */
     .grid-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 900;
-      display: none;
+      position: absolute; inset: 0; pointer-events: none; z-index: 900; display: none;
       background:
         repeating-linear-gradient(to bottom, rgba(239, 68, 68, 0.08) 0 1px, transparent 1px 8px),
         repeating-linear-gradient(to right, rgba(239, 68, 68, 0.08) 0 1px, transparent 1px 8px);
     }
     .grid-overlay.active { display: block; }
-
     .cols-overlay {
-      position: absolute;
-      inset: 0;
-      padding: 0 var(--space-16);
-      gap: var(--space-16);
-      pointer-events: none;
-      z-index: 899;
-      display: none;
+      position: absolute; inset: 0; padding: 0 var(--space-16); gap: var(--space-16);
+      pointer-events: none; z-index: 899; display: none;
     }
     .cols-overlay.active { display: flex; }
-    .col-guide {
-      flex: 1;
-      background: rgba(59, 130, 246, 0.06);
-      border-left: 1px dashed rgba(59, 130, 246, 0.25);
-      border-right: 1px dashed rgba(59, 130, 246, 0.25);
-    }
+    .col-guide { flex: 1; background: rgba(59, 130, 246, 0.06); border-left: 1px dashed rgba(59, 130, 246, 0.25); border-right: 1px dashed rgba(59, 130, 246, 0.25); }
 
     /* Toast */
     .atom-toast {
-      position: absolute;
-      top: 44px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-18px) scale(0.95);
-      background: rgba(20, 25, 31, 0.94);
+      position: absolute; top: 44px; left: 50%;
+      transform: translateX(-50%) translateY(-18px) scale(0.92);
+      background: rgba(17, 22, 28, 0.94);
       backdrop-filter: blur(12px);
       color: var(--surface);
-      font: var(--type-caption);
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-      z-index: 980;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      max-width: 324px;
-      white-space: nowrap;
+      font: var(--type-caption); font-weight: 600;
+      padding: 10px 16px; border-radius: var(--radius-pill);
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
+      z-index: 980; opacity: 0; pointer-events: none;
+      transition: all 0.3s var(--bounce);
+      max-width: 326px; white-space: nowrap;
     }
-    .atom-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
+    .atom-toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
-    /* Screen Container & Smooth Fluid Transitions */
-    .screen-container {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: var(--surface);
-      overflow: hidden;
-    }
-
+    /* Screen Container & Native Directional Transitions */
+    .screen-container { position: relative; width: 100%; height: 100%; background: var(--surface); overflow: hidden; }
     .screen-view {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      background: var(--surface);
-      color: var(--text-primary);
+      position: absolute; inset: 0; display: none; flex-direction: column;
+      background: var(--surface); color: var(--text-primary);
     }
-    .screen-view.active {
-      display: flex;
-      animation: screenEnter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    .screen-view.active { display: flex; }
+    .screen-view.anim-forward { animation: slideInRight 280ms var(--spring); }
+    .screen-view.anim-back { animation: slideInLeft 280ms var(--spring); }
+    .screen-view.anim-fade { animation: fadeScale 240ms var(--spring); }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(32px); }
+      to { opacity: 1; transform: translateX(0); }
     }
-    @keyframes screenEnter {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-32px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.985); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     /* Status Bar */
     .status-bar {
-      height: 36px;
-      padding: 6px 20px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-primary);
-      background: transparent;
-      flex-shrink: 0;
-      z-index: 30;
+      height: 36px; padding: 6px 20px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 600; color: var(--text-primary);
+      background: transparent; flex-shrink: 0; z-index: 30;
     }
-    .status-icons {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .status-icons { display: flex; align-items: center; gap: 5px; }
 
     /* Top App Bar */
     .top-bar {
-      height: 52px;
-      padding: 0 var(--space-16);
-      display: flex;
-      align-items: center;
-      gap: var(--space-8);
-      background: var(--surface);
-      border-bottom: 1px solid var(--border-soft);
-      flex-shrink: 0;
-      z-index: 30;
+      height: 52px; padding: 0 var(--space-16);
+      display: flex; align-items: center; gap: var(--space-8);
+      background: var(--surface); border-bottom: 1px solid var(--border-soft);
+      flex-shrink: 0; z-index: 30;
     }
-    .top-bar--borderless { border-bottom: none; background: transparent; }
-    .top-bar-title {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-primary);
-      flex: 1;
-      letter-spacing: -0.015em;
-    }
+    .top-bar-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--text-primary); flex: 1; letter-spacing: -0.015em; }
 
     .icon-btn {
-      width: var(--min-touch);
-      height: var(--min-touch);
-      min-width: var(--min-touch);
-      min-height: var(--min-touch);
-      border-radius: var(--radius-pill);
-      border: none;
-      background: transparent;
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.15s ease;
+      width: var(--min-touch); height: var(--min-touch); min-width: var(--min-touch); min-height: var(--min-touch);
+      border-radius: var(--radius-pill); border: none; background: transparent; color: var(--text-primary);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background 0.18s ease, transform 0.16s var(--bounce);
     }
     .icon-btn:hover { background: var(--surface-muted); }
-    .icon-btn:active { transform: scale(0.92); background: #E5E7EB; }
+    .icon-btn:active { transform: scale(0.88); background: #E5E7EB; }
     .icon-btn--back { margin-left: -10px; }
-
     .icon-btn--glass {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.9);
     }
-    .icon-btn--glass:hover { background: #FFFFFF; }
 
     /* ==========================================================================
-       ATOMIC COMPONENTS (Refined & Tactile)
+       ATOMIC COMPONENTS (Tactile & Alive)
        ========================================================================== */
-
-    /* Atom/Button */
     .atom-button {
-      width: 100%;
-      min-height: var(--min-height);
-      height: 50px;
-      border-radius: 12px;
-      font: var(--type-body-strong);
-      font-size: 15.5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-8);
-      padding: 0 var(--space-16);
-      border: none;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.01em;
+      width: 100%; min-height: var(--min-height); height: 50px; border-radius: var(--radius-button);
+      font: var(--type-body-strong); font-size: 15.5px;
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
+      padding: 0 var(--space-16); border: none; cursor: pointer;
+      transition: all 0.2s var(--spring); position: relative; overflow: hidden;
+      font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
     }
-    .atom-button:active:not(:disabled) { transform: scale(0.975); }
+    .atom-button:active:not(:disabled) { transform: scale(0.965); }
 
     .atom-button--primary {
-      background: linear-gradient(135deg, #0E845E 0%, #0B6E4F 100%);
-      color: var(--surface);
-      box-shadow: var(--shadow-primary);
+      background: linear-gradient(135deg, #0F8A63 0%, #0B6E4F 100%);
+      color: var(--surface); box-shadow: var(--shadow-primary);
     }
     .atom-button--primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, #0D7A57 0%, #095D42 100%);
-      box-shadow: 0 8px 22px rgba(11, 110, 79, 0.34);
+      background: linear-gradient(135deg, #0D7D59 0%, #095C42 100%);
+      box-shadow: 0 8px 22px rgba(11, 110, 79, 0.36);
     }
-    .atom-button--primary:disabled {
-      background: var(--surface-muted);
-      color: var(--border);
-      box-shadow: none;
-      cursor: not-allowed;
-    }
+    .atom-button--primary:disabled { background: var(--surface-muted); color: var(--border); box-shadow: none; cursor: not-allowed; }
 
     .atom-button--secondary {
-      background: var(--surface);
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
+      background: var(--surface); color: var(--primary); border: 1.5px solid var(--primary);
     }
     .atom-button--secondary:hover:not(:disabled) { background: var(--primary-subtle); }
 
-    .atom-button.is-loading {
-      color: transparent !important;
-      pointer-events: none;
-    }
+    .atom-button.is-loading { color: transparent !important; pointer-events: none; }
     .atom-button.is-loading::after {
-      content: "";
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      border: 2.5px solid rgba(255, 255, 255, 0.32);
-      border-top-color: #FFFFFF;
-      border-radius: 50%;
-      animation: spin 0.65s linear infinite;
+      content: ""; position: absolute; width: 20px; height: 20px;
+      border: 2.5px solid rgba(255, 255, 255, 0.32); border-top-color: #FFFFFF;
+      border-radius: 50%; animation: spin 0.65s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Atom/Badge */
     .atom-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      font: var(--type-caption);
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 7px; border-radius: 6px;
+      font: var(--type-caption); font-size: 11px; font-weight: 600; white-space: nowrap;
     }
-    .atom-badge--subtle {
-      background: var(--primary-subtle);
-      color: var(--primary);
-    }
-    .atom-badge--warning {
-      background: var(--warning-bg);
-      color: var(--warning-text);
-    }
+    .atom-badge--subtle { background: var(--primary-subtle); color: var(--primary); }
+    .atom-badge--warning { background: var(--warning-bg); color: var(--warning-text); }
 
-    /* Atom/Radio (Smooth Spring Check) */
     .atom-radio {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
-      flex-shrink: 0;
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 1.5px solid var(--border); background: var(--surface);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 200ms var(--bounce); flex-shrink: 0;
     }
-    .atom-radio svg {
-      opacity: 0;
-      transform: scale(0.4);
-      transition: all 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+    .atom-radio svg { opacity: 0; transform: scale(0.3); transition: all 220ms var(--bounce); }
     .atom-radio.is-selected {
-      border-color: var(--primary);
-      background: var(--primary);
-      box-shadow: 0 2px 6px rgba(11, 110, 79, 0.3);
+      border-color: var(--primary); background: var(--primary);
+      box-shadow: 0 2px 8px rgba(11, 110, 79, 0.32);
     }
-    .atom-radio.is-selected svg {
-      opacity: 1;
-      transform: scale(1);
-    }
+    .atom-radio.is-selected svg { opacity: 1; transform: scale(1); }
 
-    /* Molekul/KartuOpsiTarif — Equal Visual Weight (Cepat kiri, Hemat kanan) */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      width: 100%;
-    }
-
+    /* Kartu Opsi Tarif — Equal Weight, Tactile Ripple & Spring */
+    .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
     .tariff-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 12px 11px;
-      min-height: 140px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      transition:
-        border-color 150ms ease,
-        border-width 150ms ease,
-        box-shadow 180ms ease,
-        transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
-      text-align: left;
-      position: relative;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 12px 11px; min-height: 140px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; text-align: left; position: relative; overflow: hidden;
       box-shadow: var(--shadow-xs);
+      transition: border-color 150ms ease, border-width 150ms ease, box-shadow 200ms ease, transform 180ms var(--bounce);
     }
-    .tariff-card:hover {
-      border-color: #6B7280;
-      box-shadow: var(--shadow-sm);
-    }
-    .tariff-card:active { transform: scale(0.98); }
-
-    /* Terpilih: border 2.5px primary + soft emerald halo (BUKAN latar hijau!) */
+    .tariff-card:hover { border-color: #6B7280; box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .tariff-card:active { transform: scale(0.965); }
     .tariff-card.is-selected {
       border: 2.5px solid var(--primary);
       padding: 11.5px 10.5px 9.5px;
-      box-shadow: 0 8px 20px -4px rgba(11, 110, 79, 0.18), 0 0 0 3px rgba(11, 110, 79, 0.06);
+      box-shadow: 0 10px 22px -6px rgba(11, 110, 79, 0.22), 0 0 0 3px rgba(11, 110, 79, 0.06);
     }
 
-    .tariff-card__top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+    .ripple-dot {
+      position: absolute; border-radius: 50%; background: rgba(11, 110, 79, 0.14);
+      transform: scale(0); animation: rippleAnim 500ms ease-out forwards; pointer-events: none;
     }
-    .tariff-card__label {
-      font-family: var(--font-display);
-      font-size: 16px;
-      line-height: 22px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
+    @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+    .tariff-card__label { font-family: var(--font-display); font-size: 16px; line-height: 22px; font-weight: 700; color: var(--text-primary); }
     .tariff-card__price {
-      font-family: var(--font-display);
-      font-size: 21px;
-      line-height: 28px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-top: 4px;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
+      font-family: var(--font-display); font-size: 21px; line-height: 28px; font-weight: 700;
+      color: var(--text-primary); margin-top: 4px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+      transition: transform 180ms var(--bounce);
     }
-    .tariff-card__eta {
-      font: var(--type-caption);
-      color: var(--text-secondary);
-      margin-top: 2px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .tariff-card__footer {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 7px;
-    }
-    .tariff-card__radio-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .tariff-card__status-text {
-      font: var(--type-caption);
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .tariff-card:not(.is-selected) .tariff-card__status-text {
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-    .tariff-card__tag-row {
-      min-height: 21px;
-      display: flex;
-      align-items: center;
-    }
+    .tariff-card.is-selected .tariff-card__price { transform: scale(1.02); transform-origin: left; }
+    .tariff-card__eta { font: var(--type-caption); color: var(--text-secondary); margin-top: 2px; display: inline-flex; align-items: center; gap: 4px; }
+    .tariff-card__footer { margin-top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+    .tariff-card__radio-row { display: flex; align-items: center; gap: 6px; }
+    .tariff-card__status-text { font: var(--type-caption); font-weight: 700; color: var(--primary); }
+    .tariff-card:not(.is-selected) .tariff-card__status-text { color: var(--text-secondary); font-weight: 500; }
+    .tariff-card__tag-row { min-height: 21px; display: flex; align-items: center; }
 
-    /* Molekul/StripSelisih (Mudah dibaca; biaya tambahan netral/amber, bukan hijau) */
+    /* Strip Selisih (Pop animation on switch) */
     .strip-selisih {
-      width: 100%;
-      min-height: 42px;
-      padding: 9px 13px;
-      border-radius: 10px;
-      background: var(--primary-subtle);
-      border: 1px solid rgba(11, 110, 79, 0.16);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      transition: all 0.2s ease;
+      width: 100%; min-height: 42px; padding: 9px 13px; border-radius: 10px;
+      background: var(--primary-subtle); border: 1px solid rgba(11, 110, 79, 0.16); color: var(--primary);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
       font-variant-numeric: tabular-nums;
     }
-    .strip-selisih.is-neutral {
-      background: var(--surface-muted);
-      border-color: #E2E8F0;
-      color: var(--text-primary);
+    .strip-selisih.is-neutral { background: var(--surface-muted); border-color: #E2E8F0; color: var(--text-primary); }
+    .strip-selisih.is-warning { background: var(--warning-bg); border-color: #F59E0B; color: var(--warning-text); }
+    .strip-pop { animation: subtlePop 240ms var(--bounce); }
+    @keyframes subtlePop {
+      0% { transform: scale(0.98); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
     }
-    .strip-selisih.is-warning {
-      background: var(--warning-bg);
-      border-color: #F59E0B;
-      color: var(--warning-text);
-    }
-    .strip-metrics {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      line-height: 18px;
-    }
+    .strip-metrics { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; line-height: 18px; }
     .strip-metric-strong { font-weight: 700; }
     .strip-divider { opacity: 0.35; }
 
-    /* Warning Banner E1 (Menonjol & Informatif) */
+    /* Warning Banner E1 */
     .warning-banner {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
+      width: 100%; padding: 11px 12px; border-radius: 10px;
       background: linear-gradient(135deg, #FFF7E8 0%, #FFF1D6 100%);
-      border: 1px solid #F59E0B;
-      border-left: 4px solid var(--warning-text);
-      color: var(--warning-text);
-      font: var(--type-caption);
-      line-height: 17px;
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
+      border: 1px solid #F59E0B; border-left: 4px solid var(--warning-text);
+      color: var(--warning-text); font: var(--type-caption); line-height: 17px;
+      display: flex; align-items: flex-start; gap: 9px;
       box-shadow: 0 3px 10px rgba(217, 119, 6, 0.08);
     }
-    .warning-banner__title {
-      font-family: var(--font-display);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--warning-text);
-      margin-bottom: 2px;
-    }
+    .warning-banner__title { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--warning-text); margin-bottom: 2px; }
     .inline-action-link {
-      background: none;
-      border: none;
-      padding: 0;
-      font: var(--type-caption);
-      font-weight: 700;
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      cursor: pointer;
+      background: none; border: none; padding: 0; font: var(--type-caption); font-weight: 700;
+      color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
     }
 
-    /* Shortcut Prompt "Jadikan Hemat default?" */
+    /* Shortcut Prompt */
     .default-prompt {
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: var(--surface-canvas);
-      border: 1px dashed #9CA3AF;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font: var(--type-caption);
-      color: var(--text-primary);
+      width: 100%; padding: 8px 12px; border-radius: 10px;
+      background: var(--surface-canvas); border: 1px dashed #9CA3AF;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font: var(--type-caption); color: var(--text-primary);
     }
     .default-prompt__btn {
-      background: var(--surface);
-      border: 1.5px solid var(--primary);
-      color: var(--primary);
-      font: var(--type-caption);
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
+      background: var(--surface); border: 1.5px solid var(--primary); color: var(--primary);
+      font: var(--type-caption); font-weight: 600; padding: 5px 10px; border-radius: 8px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
     }
     .default-prompt__btn:hover { background: var(--primary-subtle); }
 
-    /* Payment Row + Promo Note */
+    /* Payment Row (Interactive!) */
     .payment-row {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font: var(--type-small);
-      color: var(--text-primary);
-      background: var(--surface-canvas);
+      width: 100%; min-height: 44px; padding: 8px 12px;
+      border: 1px solid var(--border-soft); border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      font: var(--type-small); color: var(--text-primary); background: var(--surface-canvas);
+      cursor: pointer; transition: all 0.18s ease;
     }
-    .payment-row__left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .payment-row:hover { border-color: var(--primary); background: #F4FBF7; }
+    .payment-row:active { transform: scale(0.985); }
+    .payment-row__left { display: flex; align-items: center; gap: 8px; }
     .gopay-pill {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
+      width: 22px; height: 22px; border-radius: 7px;
       background: linear-gradient(135deg, #00AED6 0%, #0086B3 100%);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      color: #FFF; font-size: 11px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
     }
 
-    /* Segmented Control (Soft Tactile Pill Group) */
+    /* Segmented Control with Gliding Pill */
     .seg-group {
-      display: inline-flex;
-      background: var(--surface-muted);
-      padding: 3px;
-      border-radius: 10px;
-      gap: 3px;
+      position: relative; display: inline-grid; grid-template-columns: 1fr 1fr;
+      background: var(--surface-muted); padding: 3px; border-radius: 10px; width: 136px;
     }
+    .seg-thumb {
+      position: absolute; top: 3px; left: 3px; width: calc(50% - 3px); height: calc(100% - 6px);
+      background: var(--surface); border: 1.5px solid var(--primary); border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(11, 110, 79, 0.14);
+      transition: transform 220ms var(--bounce); pointer-events: none;
+    }
+    .seg-group[data-val="hemat"] .seg-thumb { transform: translateX(100%); }
     .seg-btn {
-      min-width: 64px;
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 8px;
-      border: 1.5px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      font: var(--type-caption);
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      position: relative; z-index: 2; height: 34px; border: none; background: transparent;
+      color: var(--text-secondary); font: var(--type-caption); font-weight: 600;
+      cursor: pointer; transition: color 0.18s ease;
     }
-    .seg-btn.active {
-      background: var(--surface);
-      border-color: var(--primary);
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(11, 110, 79, 0.12);
-    }
+    .seg-btn.active { color: var(--primary); }
 
-    /* Interactive Filled Range Slider */
+    /* Interactive Range Slider + Live Floating Bubble */
+    .slider-wrap { position: relative; padding-top: 4px; }
     .range-slider {
-      width: 100%;
-      -webkit-appearance: none;
-      appearance: none;
-      height: 7px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(to right, var(--primary) 0%, var(--primary) 30%, #E2E8F0 30%, #E2E8F0 100%);
-      outline: none;
-      cursor: pointer;
+      width: 100%; -webkit-appearance: none; appearance: none; height: 7px;
+      border-radius: var(--radius-pill); background: #E2E8F0; outline: none; cursor: pointer;
     }
     .range-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--primary);
-      border: 3px solid var(--surface);
-      box-shadow: 0 2px 8px rgba(11, 110, 79, 0.38);
-      cursor: pointer;
-      transition: transform 0.15s ease;
+      -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%;
+      background: var(--primary); border: 3px solid var(--surface);
+      box-shadow: 0 2px 8px rgba(11, 110, 79, 0.38); cursor: pointer;
+      transition: transform 0.18s var(--bounce);
     }
-    .range-slider::-webkit-slider-thumb:active { transform: scale(1.12); }
+    .range-slider::-webkit-slider-thumb:active { transform: scale(1.2); }
 
     .pref-card {
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 14px;
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-xs);
+      background: var(--surface); border-radius: 14px; padding: 14px;
+      border: 1px solid var(--border-soft); box-shadow: var(--shadow-xs);
+      transition: all 0.2s ease;
     }
-    .pref-card.is-focused {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(11, 110, 79, 0.1);
-    }
+    .pref-card.is-focused { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11, 110, 79, 0.12); }
 
-    /* Lush Modern Vector Map */
+    /* ==========================================================================
+       LUSH INTERACTIVE MAP + SEARCHING RIPPLE + LIVE DRIVER
+       ========================================================================== */
     .map-area {
-      position: relative;
-      width: 100%;
-      background: #EEF2F0;
-      overflow: hidden;
-      flex: 1;
-      min-height: 170px;
+      position: relative; width: 100%; background: #EDF2EF; overflow: hidden;
+      flex: 1; min-height: 170px; cursor: grab;
     }
-    .map-area svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .route-animated {
-      stroke-dasharray: 8 6;
-      animation: routeFlow 1.6s linear infinite;
-    }
-    @keyframes routeFlow {
-      to { stroke-dashoffset: -28; }
-    }
-    .pulse-ring {
-      transform-origin: center;
-      animation: mapPulse 2.2s ease-out infinite;
-    }
-    @keyframes mapPulse {
-      0% { opacity: 0.55; r: 8; }
-      100% { opacity: 0; r: 22; }
-    }
+    .map-area:active { cursor: grabbing; }
+    .map-area svg { width: 100%; height: 100%; display: block; transition: transform 350ms var(--spring); }
+    .route-animated { stroke-dasharray: 8 6; animation: routeFlow 1.5s linear infinite; }
+    @keyframes routeFlow { to { stroke-dashoffset: -28; } }
+    .pulse-ring { transform-origin: center; animation: mapPulse 2.2s ease-out infinite; }
+    @keyframes mapPulse { 0% { opacity: 0.55; r: 8; } 100% { opacity: 0; r: 24; } }
 
-    /* Floating Map Controls */
     .map-float-top {
-      position: absolute;
-      top: 42px;
-      left: 16px;
-      right: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 40;
-      pointer-events: none;
+      position: absolute; top: 42px; left: 16px; right: 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      z-index: 40; pointer-events: none;
     }
     .map-float-top > * { pointer-events: auto; }
-
     .map-chip {
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font: var(--type-caption);
-      font-weight: 600;
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: transform 0.15s ease;
+      height: 36px; padding: 0 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      display: inline-flex; align-items: center; gap: 6px;
+      font: var(--type-caption); font-weight: 600; color: var(--text-primary);
+      cursor: pointer; transition: transform 0.16s var(--bounce);
     }
-    .map-chip:active { transform: scale(0.96); }
+    .map-chip:active { transform: scale(0.93); }
 
-    /* Bottom Sheet */
+    /* Searching Driver Overlay inside Phone */
+    .searching-overlay {
+      position: absolute; inset: 0; z-index: 200;
+      background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px);
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    }
+    .searching-overlay.show { display: flex; animation: fadeScale 200ms ease; }
+    .radar-circle {
+      width: 84px; height: 84px; border-radius: 50%;
+      background: rgba(11, 110, 79, 0.25); border: 2px solid #34D399;
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .radar-circle::before {
+      content: ""; position: absolute; inset: -16px; border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.5); animation: radarPing 1.2s ease-out infinite;
+    }
+    @keyframes radarPing { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
+    .searching-pill {
+      background: #FFFFFF; color: var(--text-primary); padding: 10px 18px; border-radius: 999px;
+      font: var(--type-small); font-weight: 600; box-shadow: var(--shadow-md);
+    }
+
+    /* Bottom Sheet (Collapsible Handle!) */
     .bottom-sheet {
-      background: var(--surface);
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
-      box-shadow: var(--shadow-sheet);
-      padding: 10px var(--space-16) 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 30;
-      position: relative;
-      margin-top: -18px;
+      background: var(--surface); border-top-left-radius: var(--radius-sheet); border-top-right-radius: var(--radius-sheet);
+      box-shadow: var(--shadow-sheet); padding: 8px var(--space-16) 18px;
+      display: flex; flex-direction: column; gap: 10px; z-index: 30; position: relative; margin-top: -18px;
+      transition: all 300ms var(--spring);
     }
-    .sheet-handle {
-      width: 38px;
-      height: 4px;
-      border-radius: var(--radius-pill);
-      background: #D1D5DB;
-      margin: 0 auto 2px;
+    .sheet-handle-btn {
+      width: 100%; height: 18px; background: transparent; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
     }
+    .sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: #D1D5DB; transition: background 0.15s; }
+    .sheet-handle-btn:hover .sheet-handle { background: #9CA3AF; }
 
-    .sheet-slide-up {
-      animation: slideUp300 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    .sheet-slide-up { animation: slideUp300 320ms var(--spring); }
+    @keyframes slideUp300 { from { transform: translateY(64px); opacity: 0.3; } to { transform: translateY(0); opacity: 1; } }
+
+    /* In-Frame Modal Drawers (TopUp, Payment/Promo, Driver Chat) */
+    .modal-backdrop {
+      position: absolute; inset: 0; z-index: 300;
+      background: var(--scrim); backdrop-filter: blur(3px);
+      display: none; flex-direction: column; justify-content: flex-end;
     }
-    @keyframes slideUp300 {
-      from { transform: translateY(56px); opacity: 0.3; }
-      to { transform: translateY(0); opacity: 1; }
+    .modal-backdrop.show { display: flex; animation: fadeInSimple 200ms ease; }
+    @keyframes fadeInSimple { from { opacity: 0; } to { opacity: 1; } }
+    .modal-drawer {
+      background: var(--surface); border-top-left-radius: 22px; border-top-right-radius: 22px;
+      padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.2);
+      animation: drawerUp 280ms var(--spring);
+      color: var(--text-primary);
     }
+    @keyframes drawerUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      width: 44px; height: 24px; border-radius: 999px; background: #D1D5DB; border: none;
+      position: relative; cursor: pointer; transition: background 0.2s ease; flex-shrink: 0;
+    }
+    .toggle-switch.on { background: var(--primary); }
+    .toggle-switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+      border-radius: 50%; background: #FFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.22s var(--bounce);
+    }
+    .toggle-switch.on::after { transform: translateX(20px); }
+
+    /* Chat Bubbles */
+    .chat-list { display: flex; flex-direction: column; gap: 8px; max-height: 190px; overflow-y: auto; padding: 4px 0; }
+    .chat-bubble {
+      max-width: 82%; padding: 9px 12px; border-radius: 14px; font: var(--type-caption); line-height: 17px;
+      animation: fadeScale 200ms var(--spring);
+    }
+    .chat-bubble--driver { align-self: flex-start; background: var(--surface-muted); color: var(--text-primary); border-bottom-left-radius: 4px; }
+    .chat-bubble--user { align-self: flex-end; background: var(--primary); color: #FFF; border-bottom-right-radius: 4px; }
+    .quick-replies { display: flex; flex-wrap: wrap; gap: 6px; }
+    .quick-reply-btn {
+      background: var(--primary-subtle); color: var(--primary); border: 1px solid rgba(11,110,79,0.2);
+      padding: 6px 10px; border-radius: 999px; font: var(--type-caption); font-weight: 600; cursor: pointer;
+      transition: transform 0.15s var(--bounce);
+    }
+    .quick-reply-btn:active { transform: scale(0.94); }
 
     /* Skeleton Shimmer */
     .skeleton {
       background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.3s infinite;
-      border-radius: 6px;
+      background-size: 200% 100%; animation: shimmer 1.3s infinite; border-radius: 6px;
     }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
     /* ==========================================================================
-       BERANDA (SUPER-CLEAN, AIRY, MODERN)
+       BERANDA & TABS
        ========================================================================== */
-    .home-screen {
-      background: linear-gradient(180deg, #F1F8F5 0%, #FFFFFF 36%, #FFFFFF 100%);
-    }
-    .home-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 6px var(--space-16) 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .home-screen { background: linear-gradient(180deg, #F1F8F5 0%, #FFFFFF 36%, #FFFFFF 100%); }
+    .home-body { flex: 1; overflow-y: auto; padding: 6px var(--space-16) 14px; display: flex; flex-direction: column; gap: 14px; }
+    .home-tab-pane { display: none; flex-direction: column; gap: 14px; flex: 1; }
+    .home-tab-pane.active { display: flex; animation: fadeScale 220ms var(--spring); }
 
     .profile-avatar-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid var(--surface);
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--surface);
       background: linear-gradient(135deg, #0F8A63 0%, #0B6E4F 100%);
-      color: #FFFFFF;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      box-shadow: 0 4px 12px rgba(11, 110, 79, 0.25);
-      transition: transform 0.15s ease;
+      color: #FFF; font-family: var(--font-display); font-weight: 700; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; position: relative;
+      box-shadow: 0 4px 12px rgba(11, 110, 79, 0.25); transition: transform 0.16s var(--bounce);
     }
-    .profile-avatar-btn:active { transform: scale(0.93); }
-    .profile-dot {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #10B981;
-      border: 2px solid var(--surface);
-    }
+    .profile-avatar-btn:active { transform: scale(0.9); }
+    .profile-dot { position: absolute; bottom: 0; right: 0; width: 11px; height: 11px; border-radius: 50%; background: #10B981; border: 2px solid var(--surface); }
 
-    /* Compact Sleek GoPay Bar */
     .wallet-bar {
       background: linear-gradient(135deg, #0B3B3C 0%, #0D564E 100%);
-      border-radius: 14px;
-      padding: 11px 14px;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      border-radius: 14px; padding: 11px 14px; color: #FFF;
+      display: flex; align-items: center; justify-content: space-between;
       box-shadow: 0 6px 18px rgba(11, 59, 60, 0.18);
     }
-    .wallet-bar__left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .wallet-bar__actions {
-      display: flex;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 600;
-    }
+    .wallet-bar__left { display: flex; align-items: center; gap: 10px; }
+    .wallet-bar__actions { display: flex; gap: 8px; }
     .wallet-chip {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 5px 9px;
-      border-radius: 8px;
-      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.15); border: none; padding: 6px 10px; border-radius: 8px;
+      color: #FFF; font-size: 11px; font-weight: 600; cursor: pointer; transition: background 0.15s, transform 0.15s;
     }
+    .wallet-chip:hover { background: rgba(255, 255, 255, 0.24); }
+    .wallet-chip:active { transform: scale(0.93); }
 
-    /* Search Pill (W12: gap ikon & teks = 10dp, dalam 8–12 dp) */
+    /* Search Pill (W12: gap ikon & teks = 10dp) */
     .search-pill {
-      height: var(--min-height);
-      min-height: var(--min-height);
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      padding: 0 14px 0 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text-secondary);
-      font: var(--type-small);
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.18s ease;
+      height: var(--min-height); min-height: var(--min-height); border-radius: var(--radius-pill);
+      background: var(--surface); border: 1px solid rgba(15, 23, 42, 0.1);
+      padding: 0 10px 0 16px; display: flex; align-items: center; gap: 10px;
+      color: var(--text-secondary); font: var(--type-small); cursor: pointer;
+      box-shadow: var(--shadow-sm); transition: all 0.18s ease;
     }
-    .search-pill:hover {
-      border-color: var(--primary);
-      box-shadow: 0 6px 18px rgba(11, 110, 79, 0.1);
-    }
+    .search-pill:hover { border-color: var(--primary); box-shadow: 0 6px 18px rgba(11, 110, 79, 0.11); }
     .search-pill__shortcut {
-      margin-left: auto;
-      background: var(--primary-subtle);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
+      margin-left: auto; background: var(--primary-subtle); color: var(--primary); border: none;
+      font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer;
+      transition: transform 0.15s var(--bounce), background 0.15s;
     }
+    .search-pill__shortcut:hover { background: #D3EBD9; }
+    .search-pill__shortcut:active { transform: scale(0.93); }
 
-    /* Active Preference Pill */
     .pref-indicator {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: var(--primary-subtle);
-      border: 1px solid rgba(11, 110, 79, 0.12);
-      color: var(--primary);
-      font: var(--type-caption);
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; border-radius: 10px; background: var(--primary-subtle);
+      border: 1px solid rgba(11, 110, 79, 0.12); color: var(--primary);
+      font: var(--type-caption); font-weight: 600; cursor: pointer; transition: background 0.15s ease;
     }
     .pref-indicator:hover { background: #DCEEE6; }
-    .pref-indicator__left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .pref-indicator__left { display: flex; align-items: center; gap: 8px; }
 
-    /* Lush Airy Hero Card */
     .hero-card {
       background: linear-gradient(135deg, #E8F5EF 0%, #D4ECE1 100%);
-      border: 1px solid rgba(11, 110, 79, 0.12);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      position: relative;
-      overflow: hidden;
+      border: 1px solid rgba(11, 110, 79, 0.12); border-radius: 16px; padding: 16px;
+      display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden;
     }
     .hero-card::after {
-      content: "";
-      position: absolute;
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
+      content: ""; position: absolute; width: 110px; height: 110px; border-radius: 50%;
       background: radial-gradient(circle, rgba(11, 110, 79, 0.12) 0%, transparent 70%);
-      right: -24px;
-      top: -24px;
-      pointer-events: none;
+      right: -24px; top: -24px; pointer-events: none;
     }
-    .hero-card__eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.02em;
-    }
-    .hero-card__title {
-      font-family: var(--font-display);
-      font-size: 19px;
-      line-height: 25px;
-      font-weight: 800;
-      color: var(--text-primary);
-      letter-spacing: -0.02em;
-    }
-    .hero-card__desc {
-      font: var(--type-caption);
-      font-size: 12.5px;
-      line-height: 18px;
-      color: #374151;
-    }
+    .hero-card__eyebrow { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--primary); }
+    .hero-card__title { font-family: var(--font-display); font-size: 19px; line-height: 25px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; }
+    .hero-card__desc { font: var(--type-caption); font-size: 12.5px; line-height: 18px; color: #374151; }
 
-    /* 4-Column Multi-Tone Services Grid */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .service-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 4px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 4px;
+      border-radius: 12px; cursor: pointer; transition: transform 0.2s var(--bounce), background 0.15s ease;
     }
-    .service-tile:hover { transform: translateY(-2px); background: var(--surface-canvas); }
-    .service-tile:active { transform: scale(0.94); }
-    .service-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
-    }
+    .service-tile:hover { transform: translateY(-3px); background: var(--surface-canvas); }
+    .service-tile:active { transform: scale(0.92); }
+    .service-icon { width: 50px; height: 50px; border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06); }
     .service-icon--ride { background: linear-gradient(135deg, #E8F5EF 0%, #CBEAD9 100%); color: #0B6E4F; }
     .service-icon--car  { background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%); color: #0369A1; }
     .service-icon--send { background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); color: #B45309; }
     .service-icon--food { background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%); color: #B91C1C; }
+    .service-name { font: var(--type-caption); font-weight: 600; color: var(--text-primary); }
 
-    .service-name {
-      font: var(--type-caption);
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    /* Bottom Navigation */
     .bottom-nav {
-      height: 62px;
-      border-top: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      flex-shrink: 0;
-      padding-bottom: 4px;
+      height: 62px; border-top: 1px solid var(--border-soft); background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px); display: grid; grid-template-columns: repeat(4, 1fr); flex-shrink: 0; padding-bottom: 4px;
     }
     .nav-tab {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font: var(--type-caption);
-      font-size: 11px;
-      color: var(--text-secondary);
-      cursor: pointer;
-      border: none;
-      background: transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font: var(--type-caption); font-size: 11px; color: var(--text-secondary); cursor: pointer; border: none; background: transparent;
+      transition: color 0.15s ease;
     }
-    .nav-tab.active {
-      color: var(--primary);
-      font-weight: 700;
-    }
-    .nav-tab.active .nav-pill-bg {
-      background: var(--primary-subtle);
-      padding: 3px 14px;
-      border-radius: 999px;
-      display: flex;
-    }
-    .nav-pill-bg {
-      padding: 3px 14px;
-      border-radius: 999px;
-      display: flex;
-    }
+    .nav-tab.active { color: var(--primary); font-weight: 700; }
+    .nav-pill-bg { padding: 3px 14px; border-radius: 999px; display: flex; transition: background 0.2s var(--spring); }
+    .nav-tab.active .nav-pill-bg { background: var(--primary-subtle); }
 
-    /* Pilih Tujuan Route Connector Card */
+    /* Pilih Tujuan */
     .route-input-card {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 12px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      gap: 12px;
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px;
+      padding: 12px; box-shadow: var(--shadow-sm); display: flex; gap: 12px;
     }
-    .route-dots {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 8px 0;
-      gap: 4px;
-    }
-    .dot-origin {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-subtle);
-    }
-    .dot-line {
-      width: 2px;
-      flex: 1;
-      background: repeating-linear-gradient(to bottom, #CBD5E1 0 4px, transparent 4px 8px);
-    }
-    .dot-dest {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      background: #1A1A1A;
-    }
-    .route-fields {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .origin-static {
-      font: var(--type-small);
-      font-weight: 600;
-      color: var(--text-primary);
-      padding: 4px 0 8px;
-      border-bottom: 1px solid var(--surface-muted);
-    }
-    .dest-field-input {
-      height: 36px;
-      border: none;
-      outline: none;
-      font: var(--type-body);
-      font-size: 15px;
-      color: var(--text-primary);
-      width: 100%;
-      background: transparent;
-    }
+    .route-dots { display: flex; flex-direction: column; align-items: center; padding: 8px 0; gap: 4px; }
+    .dot-origin { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 3px var(--primary-subtle); }
+    .dot-line { width: 2px; flex: 1; background: repeating-linear-gradient(to bottom, #CBD5E1 0 4px, transparent 4px 8px); }
+    .dot-dest { width: 10px; height: 10px; border-radius: 3px; background: #1A1A1A; }
+    .route-fields { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .origin-static { font: var(--type-small); font-weight: 600; color: var(--text-primary); padding: 2px 0 8px; border-bottom: 1px solid var(--surface-muted); }
+    .dest-field-input { height: 36px; border: none; outline: none; font: var(--type-body); font-size: 15px; color: var(--text-primary); width: 100%; background: transparent; }
 
     .history-item {
-      min-height: 58px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      min-height: 58px; padding: 10px 12px; border-radius: 12px; border: 1px solid transparent;
+      display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.18s var(--spring);
     }
-    .history-item:hover { background: var(--surface-canvas); }
+    .history-item:hover { background: var(--surface-canvas); transform: translateX(2px); }
     .history-item--featured {
       border: 1.5px solid rgba(11, 110, 79, 0.35);
       background: linear-gradient(135deg, #FFFFFF 0%, #F4FBF7 100%);
       box-shadow: var(--shadow-sm);
     }
-    .history-item--featured:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
-    .history-pin {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--surface-muted);
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .history-item--featured .history-pin {
-      background: var(--primary-subtle);
-      color: var(--primary);
-    }
+    .history-item--featured:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .history-pin { width: 38px; height: 38px; border-radius: 12px; background: var(--surface-muted); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .history-item--featured .history-pin { background: var(--primary-subtle); color: var(--primary); }
 
     /* Driver Card */
-    .driver-card {
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--surface-canvas);
-    }
+    .driver-card { border: 1px solid var(--border-soft); border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 12px; background: var(--surface-canvas); }
     .driver-avatar {
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #0F8A63 0%, #0B6E4F 100%);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 16px;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(11, 110, 79, 0.25);
+      width: 50px; height: 50px; border-radius: 16px; background: linear-gradient(135deg, #0F8A63 0%, #0B6E4F 100%);
+      color: #FFF; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 16px;
+      flex-shrink: 0; box-shadow: 0 4px 12px rgba(11, 110, 79, 0.25);
     }
-    .plate-badge {
-      display: inline-block;
-      background: var(--surface);
-      border: 1px solid #D1D5DB;
-      padding: 1px 7px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--text-primary);
-    }
-
+    .plate-badge { display: inline-block; background: var(--surface); border: 1px solid #D1D5DB; padding: 1px 7px; border-radius: 5px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--text-primary); }
     .savings-card {
       background: linear-gradient(135deg, #E8F5EF 0%, #DCF0E6 100%);
-      border: 1px solid rgba(11, 110, 79, 0.14);
-      color: var(--primary);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font: var(--type-small);
-      font-size: 13.5px;
-      line-height: 19px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      border: 1px solid rgba(11, 110, 79, 0.14); color: var(--primary);
+      border-radius: 12px; padding: 12px 14px; font: var(--type-small); font-size: 13.5px; line-height: 19px;
+      display: flex; align-items: flex-start; gap: 10px;
     }
 
-    .error-box {
-      padding: 20px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-    }
-    .error-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: var(--error-bg);
-      color: var(--error);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .error-box { padding: 20px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+    .error-icon { width: 52px; height: 52px; border-radius: 16px; background: var(--error-bg); color: var(--error); display: flex; align-items: center; justify-content: center; }
 
-    /* ==========================================================================
-       SIDEBAR PANEL (Desktop)
-       ========================================================================== */
+    /* Desktop Inspector */
     .spec-panel {
-      width: 325px;
-      background: rgba(24, 30, 38, 0.78);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 20px;
-      font-size: 12.5px;
-      color: #94A3B8;
-      line-height: 1.55;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      width: 325px; background: rgba(24, 30, 38, 0.8); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 20px;
+      font-size: 12.5px; color: #94A3B8; line-height: 1.55; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
-    .spec-panel h3 {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 700;
-      color: #FFFFFF;
-      margin-bottom: 10px;
-    }
-    .spec-section {
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .spec-section:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-    .check-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .check-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-    }
-    .check-dot {
-      color: #34D399;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
+    .spec-panel h3 { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: #FFF; margin-bottom: 10px; }
+    .spec-section { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .spec-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 7px; }
+    .check-dot { color: #34D399; font-weight: 700; flex-shrink: 0; }
 
     @media (max-width: 840px) {
       .workspace { flex-direction: column; align-items: center; }
@@ -1393,19 +765,19 @@
     <div class="presenter-brand">
       <div class="presenter-logo">G</div>
       <div>
-        <div class="presenter-title">GoRide — Pemilihan Tarif (Hi-Fi Prototype)</div>
-        <div class="presenter-meta">360 × 800 dp &bull; Revisi W12 &amp; W13 &bull; Equal Visual Weight</div>
+        <div class="presenter-title">GoRide — Interactive Hi-Fi Prototype</div>
+        <div class="presenter-meta">360 × 800 dp &bull; Revisi W12 &amp; W13 &bull; Semua Elemen Interaktif</div>
       </div>
     </div>
     <div class="screen-pills">
       <button class="pill-btn" data-nav="screen-pref" onclick="openPreferences('screen-home')">1. Preferensi</button>
-      <button class="pill-btn active" data-nav="screen-home" onclick="goToScreen('screen-home')">2. Beranda</button>
-      <button class="pill-btn" data-nav="screen-dest" onclick="goToScreen('screen-dest')">3. Tujuan</button>
+      <button class="pill-btn active" data-nav="screen-home" onclick="goToScreen('screen-home','fade')">2. Beranda</button>
+      <button class="pill-btn" data-nav="screen-dest" onclick="goToScreen('screen-dest','forward')">3. Tujuan</button>
       <button class="pill-btn" data-nav="screen-fare" onclick="setFareScenario('normal')">4. Pilih Tarif</button>
       <button class="pill-btn" data-nav="state-loading" onclick="setFareScenario('loading')">Loading</button>
       <button class="pill-btn" data-nav="state-e1" onclick="setFareScenario('edge1')">E1 Ramai</button>
       <button class="pill-btn" data-nav="state-error" onclick="setFareScenario('error')">Error</button>
-      <button class="pill-btn" data-nav="screen-driver" onclick="goToScreen('screen-driver')">5. Driver</button>
+      <button class="pill-btn" data-nav="screen-driver" onclick="goToScreen('screen-driver','forward')">5. Driver</button>
       <button class="pill-btn pill-btn--grid" id="btnGrid" onclick="toggleGrid()">8pt Grid</button>
     </div>
   </header>
@@ -1420,16 +792,87 @@
 
       <div class="grid-overlay" id="gridOverlay"></div>
       <div class="cols-overlay" id="colsOverlay">
-        <div class="col-guide"></div>
-        <div class="col-guide"></div>
-        <div class="col-guide"></div>
-        <div class="col-guide"></div>
+        <div class="col-guide"></div><div class="col-guide"></div><div class="col-guide"></div><div class="col-guide"></div>
       </div>
 
       <!-- Toast -->
       <div class="atom-toast" id="toast" role="status" aria-live="polite">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg>
         <span id="toastText">Tersimpan: Hemat, maksimal +3 menit</span>
+      </div>
+
+      <!-- Searching Driver Radar Overlay -->
+      <div class="searching-overlay" id="searchingOverlay">
+        <div class="radar-circle">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M15.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM5 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm14-8.5c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm-5.2-9.7l-1.8-3.3c-.4-.7-1.1-1-1.8-1h-3.2v2h2.7l1.3 2.5-4 4.5 1.5 1.3 4.1-4.6 2.3 2.3h4.1v-2h-3.3l-1.9-1.4z"/></svg>
+        </div>
+        <div class="searching-pill" id="searchingText">Mencari driver GoRide Hemat...</div>
+      </div>
+
+      <!-- In-Frame Modal: Top Up GoPay -->
+      <div class="modal-backdrop" id="modalTopUp" onclick="if(event.target===this) closeModal('modalTopUp')">
+        <div class="modal-drawer">
+          <div class="sheet-handle" style="margin: 0 auto 4px;"></div>
+          <div style="font-family: var(--font-display); font-size: 17px; font-weight: 700;">Top Up Instan GoPay</div>
+          <div style="font: var(--type-caption); color: var(--text-secondary);">Saldo saat ini: <strong id="topUpCurrentBal">Rp150.000</strong></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0;">
+            <button class="atom-button atom-button--secondary" onclick="doTopUp(50000)">+Rp50.000</button>
+            <button class="atom-button atom-button--secondary" onclick="doTopUp(100000)">+Rp100.000</button>
+          </div>
+          <button class="atom-button atom-button--primary" onclick="closeModal('modalTopUp')">Tutup</button>
+        </div>
+      </div>
+
+      <!-- In-Frame Modal: Payment & Promo Drawer -->
+      <div class="modal-backdrop" id="modalPayment" onclick="if(event.target===this) closeModal('modalPayment')">
+        <div class="modal-drawer">
+          <div class="sheet-handle" style="margin: 0 auto 4px;"></div>
+          <div style="font-family: var(--font-display); font-size: 17px; font-weight: 700;">Pembayaran &amp; Promo</div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 12px; background: var(--primary-subtle); border: 1px solid rgba(11,110,79,0.18);">
+            <div>
+              <div style="font: var(--type-small); font-weight: 700; color: var(--primary);">Promo Mahasiswa 10%</div>
+              <div style="font: var(--type-caption); color: var(--text-secondary);">Otomatis memotong tarif Hemat &amp; Cepat</div>
+            </div>
+            <button class="toggle-switch on" id="promoToggle" onclick="togglePromo()" aria-label="Toggle Promo"></button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <button class="payment-row" onclick="selectPayment('GoPay')" id="payOptGoPay" style="border-color: var(--primary); background: #F4FBF7;">
+              <div class="payment-row__left"><span class="gopay-pill">G</span><strong>GoPay</strong><span style="color:var(--text-secondary);" id="payModalBal">&bull; Rp150.000</span></div>
+              <span style="color: var(--primary); font-weight: 700;" id="payCheckGoPay">✓</span>
+            </button>
+            <button class="payment-row" onclick="selectPayment('Tunai')" id="payOptTunai">
+              <div class="payment-row__left"><span class="gopay-pill" style="background:#0B6E4F;">Rp</span><strong>Tunai</strong><span style="color:var(--text-secondary);">&bull; Bayar ke driver</span></div>
+              <span style="color: var(--primary); font-weight: 700;" id="payCheckTunai"></span>
+            </button>
+          </div>
+          <button class="atom-button atom-button--primary" onclick="closeModal('modalPayment')">Simpan</button>
+        </div>
+      </div>
+
+      <!-- In-Frame Modal: Driver Chat Drawer -->
+      <div class="modal-backdrop" id="modalChat" onclick="if(event.target===this) closeModal('modalChat')">
+        <div class="modal-drawer">
+          <div class="sheet-handle" style="margin: 0 auto 2px;"></div>
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <div style="font-family: var(--font-display); font-size: 16px; font-weight: 700;">Ahmad Pratama</div>
+              <div style="font: var(--type-caption); color: var(--primary);">Online &bull; B 4821 KLM</div>
+            </div>
+            <button class="icon-btn" onclick="closeModal('modalChat')" aria-label="Tutup chat">✕</button>
+          </div>
+
+          <div class="chat-list" id="chatList">
+            <div class="chat-bubble chat-bubble--driver">Halo kak Raka, saya sedang meluncur ke Kost Raka ya.</div>
+          </div>
+
+          <div class="quick-replies">
+            <button class="quick-reply-btn" onclick="sendQuickChat('Saya sudah di depan gerbang kost')">Di depan gerbang kost</button>
+            <button class="quick-reply-btn" onclick="sendQuickChat('Oke mas, ditunggu ya!')">Oke mas, ditunggu!</button>
+            <button class="quick-reply-btn" onclick="sendQuickChat('Hati-hati di jalan mas')">Hati-hati di jalan</button>
+          </div>
+        </div>
       </div>
 
       <div class="screen-container">
@@ -1454,7 +897,6 @@
           </div>
 
           <div style="flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px;">
-            <!-- Card 1: Default per layanan -->
             <div class="pref-card" style="display: flex; flex-direction: column; gap: 14px;">
               <div>
                 <div style="font-family: var(--font-display); font-size: 15px; font-weight: 700;">Tarif default per layanan</div>
@@ -1469,7 +911,8 @@
                   </div>
                   <span style="font: var(--type-small); font-weight: 600;">GoRide</span>
                 </div>
-                <div class="seg-group">
+                <div class="seg-group" id="seg-goride" data-val="hemat">
+                  <div class="seg-thumb"></div>
                   <button class="seg-btn" id="pref-goride-cepat" onclick="setPref('goride','cepat')">Cepat</button>
                   <button class="seg-btn active" id="pref-goride-hemat" onclick="setPref('goride','hemat')">Hemat</button>
                 </div>
@@ -1483,7 +926,8 @@
                   </div>
                   <span style="font: var(--type-small); font-weight: 600;">GoCar</span>
                 </div>
-                <div class="seg-group">
+                <div class="seg-group" id="seg-gocar" data-val="hemat">
+                  <div class="seg-thumb"></div>
                   <button class="seg-btn" id="pref-gocar-cepat" onclick="setPref('gocar','cepat')">Cepat</button>
                   <button class="seg-btn active" id="pref-gocar-hemat" onclick="setPref('gocar','hemat')">Hemat</button>
                 </div>
@@ -1497,7 +941,8 @@
                   </div>
                   <span style="font: var(--type-small); font-weight: 600;">GoSend</span>
                 </div>
-                <div class="seg-group">
+                <div class="seg-group" id="seg-gosend" data-val="hemat">
+                  <div class="seg-thumb"></div>
                   <button class="seg-btn" id="pref-gosend-cepat" onclick="setPref('gosend','cepat')">Cepat</button>
                   <button class="seg-btn active" id="pref-gosend-hemat" onclick="setPref('gosend','hemat')">Hemat</button>
                 </div>
@@ -1511,31 +956,34 @@
                   </div>
                   <span style="font: var(--type-small); font-weight: 600;">GoFood</span>
                 </div>
-                <div class="seg-group">
+                <div class="seg-group" id="seg-gofood" data-val="cepat">
+                  <div class="seg-thumb"></div>
                   <button class="seg-btn active" id="pref-gofood-cepat" onclick="setPref('gofood','cepat')">Cepat</button>
                   <button class="seg-btn" id="pref-gofood-hemat" onclick="setPref('gofood','hemat')">Hemat</button>
                 </div>
               </div>
             </div>
 
-            <!-- Card 2: Batas tambahan waktu tunggu -->
+            <!-- Slider Card -->
             <div class="pref-card" id="sliderBox">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                 <span style="font-family: var(--font-display); font-size: 14.5px; font-weight: 700;">Batas tambahan waktu tunggu</span>
                 <span class="atom-badge atom-badge--subtle" style="font-size: 12px; padding: 4px 9px; font-variant-numeric: tabular-nums;" id="sliderVal">+3 menit</span>
               </div>
-              <input type="range" class="range-slider" id="waitSlider" min="0" max="10" step="1" value="3" oninput="onSliderChange(this.value)">
+              <div class="slider-wrap">
+                <input type="range" class="range-slider" id="waitSlider" min="0" max="10" step="1" value="3" oninput="onSliderChange(this.value)">
+              </div>
               <div style="display: flex; justify-content: space-between; font: var(--type-caption); color: var(--text-secondary); margin-top: 6px;">
                 <span>0 menit</span>
                 <span>+5 menit</span>
                 <span>+10 menit</span>
               </div>
-              <div style="font: var(--type-caption); color: var(--text-secondary); margin-top: 9px; line-height: 17px;">
+              <div style="font: var(--type-caption); color: var(--text-secondary); margin-top: 9px; line-height: 17px;" id="sliderHelperText">
                 Batas selisih waktu tunggu Hemat dibanding Cepat. Jika melebihi batas ini, pilihan otomatis pindah ke Cepat.
               </div>
             </div>
 
-            <!-- Ringkasan tersimpan (W13: "Hemat, maksimal +3 menit") -->
+            <!-- Ringkasan tersimpan (W13) -->
             <div class="strip-selisih" id="prefSavedSummary">
               <div class="strip-metrics">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1550,7 +998,7 @@
         </section>
 
         <!-- ==================================================================
-             LAYAR 2: BERANDA
+             LAYAR 2: BERANDA (+ Interactive Tabs: Beranda, Promo, Aktivitas, Chat)
              ================================================================== -->
         <section class="screen-view home-screen active" id="screen-home" data-layer="Layar/Beranda">
           <div class="status-bar">
@@ -1561,11 +1009,11 @@
             </div>
           </div>
 
-          <!-- Header Greeting + Avatar -->
+          <!-- Header -->
           <div style="padding: 6px 16px 8px; display: flex; align-items: center; justify-content: space-between;">
             <div>
-              <div style="font: var(--type-caption); color: var(--text-secondary);">Selamat pagi,</div>
-              <div style="font: var(--type-title); font-size: 22px; line-height: 28px; color: var(--text-primary); letter-spacing: -0.02em;">Hai, Raka</div>
+              <div style="font: var(--type-caption); color: var(--text-secondary);" id="homeSubtitle">Selamat pagi,</div>
+              <div style="font: var(--type-title); font-size: 22px; line-height: 28px; color: var(--text-primary); letter-spacing: -0.02em;" id="homeTitle">Hai, Raka</div>
             </div>
             <button class="profile-avatar-btn" onclick="openPreferences('screen-home')" aria-label="Profil dan Preferensi Tarif" title="Preferensi Tarif">
               RP
@@ -1574,95 +1022,152 @@
           </div>
 
           <div class="home-body">
-            <!-- Sleek GoPay Mini Wallet -->
-            <div class="wallet-bar">
-              <div class="wallet-bar__left">
-                <span class="gopay-pill">G</span>
+            <!-- TAB 1: BERANDA -->
+            <div class="home-tab-pane active" id="tab-beranda">
+              <div class="wallet-bar">
+                <div class="wallet-bar__left">
+                  <span class="gopay-pill">G</span>
+                  <div>
+                    <div style="font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums;" id="homeGopayBal">Rp150.000</div>
+                    <div style="font-size: 11px; color: rgba(255,255,255,0.72);">GoPay &bull; 2.450 Coins</div>
+                  </div>
+                </div>
+                <div class="wallet-bar__actions">
+                  <button class="wallet-chip" onclick="showToast('Kamera QRIS siap memindai')">Bayar</button>
+                  <button class="wallet-chip" onclick="openModal('modalTopUp')">Top Up</button>
+                </div>
+              </div>
+
+              <!-- Search Pill (W12: gap ikon & teks = 10dp) -->
+              <div class="search-pill" onclick="goToScreen('screen-dest','forward')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" style="flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>Mau ke mana pagi ini?</span>
+                <button class="search-pill__shortcut" onclick="event.stopPropagation(); selectDestination('Kampus')">Kampus &rarr;</button>
+              </div>
+
+              <!-- Penanda Beranda sebut layanan (W12: "GoRide: Hemat aktif") -->
+              <div class="pref-indicator" onclick="openPreferences('screen-home')">
+                <div class="pref-indicator__left">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span id="homePrefLabel">GoRide: Hemat aktif &bull; maks. +3 mnt</span>
+                </div>
+                <span style="font-weight: 700; text-decoration: underline;">Atur</span>
+              </div>
+
+              <!-- 4-Column Multi-Tone Services -->
+              <div class="services-grid">
+                <div class="service-tile" onclick="goToScreen('screen-dest','forward')">
+                  <div class="service-icon service-icon--ride">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM5 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm14-8.5c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm-5.2-9.7l-1.8-3.3c-.4-.7-1.1-1-1.8-1h-3.2v2h2.7l1.3 2.5-4 4.5 1.5 1.3 4.1-4.6 2.3 2.3h4.1v-2h-3.3l-1.9-1.4z"/></svg>
+                  </div>
+                  <span class="service-name">GoRide</span>
+                </div>
+                <div class="service-tile" onclick="goToScreen('screen-dest','forward')">
+                  <div class="service-icon service-icon--car">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.04 3H5.81l1.04-3zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"/></svg>
+                  </div>
+                  <span class="service-name">GoCar</span>
+                </div>
+                <div class="service-tile" onclick="showToast('GoSend: Preferensi Hemat aktif')">
+                  <div class="service-icon service-icon--send">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4z"/></svg>
+                  </div>
+                  <span class="service-name">GoSend</span>
+                </div>
+                <div class="service-tile" onclick="showToast('GoFood: Preferensi Cepat aktif')">
+                  <div class="service-icon service-icon--food">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
+                  </div>
+                  <span class="service-name">GoFood</span>
+                </div>
+              </div>
+
+              <div class="hero-card">
+                <div class="hero-card__eyebrow">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                  <span>HEMAT BULAN INI · RP36.000</span>
+                </div>
+                <div class="hero-card__title">Kuliah tepat waktu, tetap hemat.</div>
+                <div class="hero-card__desc">Bandingkan Cepat &amp; Hemat sejajar tanpa bingung. Preferensimu aktif otomatis setiap pesan.</div>
+              </div>
+
+              <div style="margin-top: auto; padding-top: 4px;">
+                <button class="atom-button atom-button--primary" onclick="goToScreen('screen-dest','forward')">Pesan GoRide Sekarang</button>
+              </div>
+            </div>
+
+            <!-- TAB 2: PROMO -->
+            <div class="home-tab-pane" id="tab-promo">
+              <div class="pref-card" style="display:flex; flex-direction:column; gap:10px;">
+                <span class="atom-badge atom-badge--subtle" style="align-self:flex-start;">Aktif otomatis</span>
+                <div style="font-family:var(--font-display); font-size:16px; font-weight:700;">Diskon GoRide Mahasiswa 10%</div>
+                <div style="font:var(--type-caption); color:var(--text-secondary);">Berlaku untuk GoRide Cepat &amp; Hemat tujuan Kampus. Harga di layar tarif sudah termasuk promo ini.</div>
+                <button class="atom-button atom-button--primary" onclick="selectDestination('Kampus')">Pakai ke Kampus</button>
+              </div>
+              <div class="pref-card" style="display:flex; justify-content:space-between; align-items:center;">
                 <div>
-                  <div style="font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums;">Rp150.000</div>
-                  <div style="font-size: 11px; color: rgba(255,255,255,0.72);">GoPay &bull; 2.450 Coins</div>
+                  <div style="font:var(--type-small); font-weight:700;">Cashback GoPay 2.000 Coins</div>
+                  <div style="font:var(--type-caption); color:var(--text-secondary);">Minimal transaksi Rp10.000</div>
                 </div>
-              </div>
-              <div class="wallet-bar__actions">
-                <span class="wallet-chip">Bayar</span>
-                <span class="wallet-chip">Top Up</span>
+                <button class="default-prompt__btn" onclick="showToast('Voucher GoPay diklaim')">Klaim</button>
               </div>
             </div>
 
-            <!-- Search Pill (W12: gap ikon & teks = 10dp) -->
-            <div class="search-pill" onclick="goToScreen('screen-dest')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" style="flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Mau ke mana pagi ini?</span>
-              <span class="search-pill__shortcut">Kampus &rarr;</span>
-            </div>
-
-            <!-- Penanda Beranda sebut layanan (W12: "GoRide: Hemat aktif") -->
-            <div class="pref-indicator" onclick="openPreferences('screen-home')">
-              <div class="pref-indicator__left">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span id="homePrefLabel">GoRide: Hemat aktif &bull; maks. +3 mnt</span>
+            <!-- TAB 3: AKTIVITAS -->
+            <div class="home-tab-pane" id="tab-aktivitas">
+              <div class="savings-card">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0; margin-top:1px;"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Total penghematan bulan ini <strong>Rp36.000</strong> dari 8 perjalanan GoRide Hemat.</span>
               </div>
-              <span style="font-weight: 700; text-decoration: underline;">Atur</span>
-            </div>
-
-            <!-- 4-Column Multi-Tone Services Grid -->
-            <div class="services-grid">
-              <div class="service-tile" onclick="goToScreen('screen-dest')">
-                <div class="service-icon service-icon--ride">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM5 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm14-8.5c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm-5.2-9.7l-1.8-3.3c-.4-.7-1.1-1-1.8-1h-3.2v2h2.7l1.3 2.5-4 4.5 1.5 1.3 4.1-4.6 2.3 2.3h4.1v-2h-3.3l-1.9-1.4z"/></svg>
+              <div class="pref-card" style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="selectDestination('Kampus')">
+                  <div>
+                    <div style="font:var(--type-small); font-weight:700;">GoRide Hemat &rarr; Kampus</div>
+                    <div style="font:var(--type-caption); color:var(--text-secondary);">Kemarin, 07:42 &bull; Hemat Rp4.500</div>
+                  </div>
+                  <strong style="font-size:14px;">Rp7.000</strong>
                 </div>
-                <span class="service-name">GoRide</span>
-              </div>
-              <div class="service-tile" onclick="goToScreen('screen-dest')">
-                <div class="service-icon service-icon--car">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.04 3H5.81l1.04-3zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"/></svg>
+                <div style="height:1px; background:var(--surface-muted);"></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="selectDestination('Perpustakaan Kota')">
+                  <div>
+                    <div style="font:var(--type-small); font-weight:700;">GoRide Hemat &rarr; Perpustakaan</div>
+                    <div style="font:var(--type-caption); color:var(--text-secondary);">Senin, 13:15 &bull; Hemat Rp4.500</div>
+                  </div>
+                  <strong style="font-size:14px;">Rp8.500</strong>
                 </div>
-                <span class="service-name">GoCar</span>
-              </div>
-              <div class="service-tile">
-                <div class="service-icon service-icon--send">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4z"/></svg>
-                </div>
-                <span class="service-name">GoSend</span>
-              </div>
-              <div class="service-tile">
-                <div class="service-icon service-icon--food">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
-                </div>
-                <span class="service-name">GoFood</span>
               </div>
             </div>
 
-            <!-- Lush Hero Savings Card -->
-            <div class="hero-card">
-              <div class="hero-card__eyebrow">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-                <span>HEMAT BULAN INI · RP36.000</span>
+            <!-- TAB 4: CHAT -->
+            <div class="home-tab-pane" id="tab-chat">
+              <div class="pref-card" style="display:flex; align-items:center; gap:12px; cursor:pointer;" onclick="openModal('modalChat')">
+                <div class="driver-avatar" style="width:44px; height:44px; font-size:14px;">AP</div>
+                <div style="flex:1;">
+                  <div style="display:flex; justify-content:space-between;">
+                    <strong style="font-size:14px;">Ahmad Pratama</strong>
+                    <span style="font:var(--type-caption); color:var(--text-secondary);">07:46</span>
+                  </div>
+                  <div style="font:var(--type-caption); color:var(--text-secondary);">Halo kak Raka, saya sedang meluncur...</div>
+                </div>
               </div>
-              <div class="hero-card__title">Kuliah tepat waktu, tetap hemat.</div>
-              <div class="hero-card__desc">Bandingkan Cepat &amp; Hemat sejajar tanpa bingung. Preferensimu aktif otomatis setiap pesan.</div>
-            </div>
-
-            <!-- Thumb-Zone Primary CTA -->
-            <div style="margin-top: auto; padding-top: 4px;">
-              <button class="atom-button atom-button--primary" onclick="goToScreen('screen-dest')">Pesan GoRide Sekarang</button>
             </div>
           </div>
 
+          <!-- Interactive Bottom Navigation -->
           <nav class="bottom-nav" aria-label="Navigasi Utama">
-            <button class="nav-tab active">
+            <button class="nav-tab active" data-tab="beranda" onclick="switchHomeTab('beranda')">
               <span class="nav-pill-bg"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>
               <span>Beranda</span>
             </button>
-            <button class="nav-tab">
+            <button class="nav-tab" data-tab="promo" onclick="switchHomeTab('promo')">
               <span class="nav-pill-bg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13m7-13v13M5 8v13"/></svg></span>
               <span>Promo</span>
             </button>
-            <button class="nav-tab">
+            <button class="nav-tab" data-tab="aktivitas" onclick="switchHomeTab('aktivitas')">
               <span class="nav-pill-bg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
               <span>Aktivitas</span>
             </button>
-            <button class="nav-tab">
+            <button class="nav-tab" data-tab="chat" onclick="switchHomeTab('chat')">
               <span class="nav-pill-bg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
               <span>Chat</span>
             </button>
@@ -1670,7 +1175,7 @@
         </section>
 
         <!-- ==================================================================
-             LAYAR 3: PILIH TUJUAN
+             LAYAR 3: PILIH TUJUAN (Live Search Filter!)
              ================================================================== -->
         <section class="screen-view" id="screen-dest" style="background: var(--surface-canvas);" data-layer="Layar/PilihTujuan">
           <div class="status-bar" style="background: var(--surface);">
@@ -1682,78 +1187,41 @@
           </div>
 
           <div class="top-bar">
-            <button class="icon-btn icon-btn--back" onclick="goToScreen('screen-home')" aria-label="Kembali ke Beranda">
+            <button class="icon-btn icon-btn--back" onclick="goToScreen('screen-home','back')" aria-label="Kembali ke Beranda">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
             <h1 class="top-bar-title">Pilih Tujuan</h1>
           </div>
 
           <div style="flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 18px;">
-            <!-- Connected Route Input Card -->
             <div class="route-input-card">
               <div class="route-dots">
-                <span class="dot-origin"></span>
-                <span class="dot-line"></span>
-                <span class="dot-dest"></span>
+                <span class="dot-origin"></span><span class="dot-line"></span><span class="dot-dest"></span>
               </div>
               <div class="route-fields">
                 <div class="origin-static">
                   <div style="font: var(--type-caption); color: var(--text-secondary);">Titik jemput</div>
                   Kost Raka &bull; Jl. Sukabirus No. 12
                 </div>
-                <input type="text" class="dest-field-input" id="destInput" placeholder="Cari tujuanmu..." value="">
+                <input type="text" class="dest-field-input" id="destInput" placeholder="Ketik tujuanmu (mis. Kampus, Mall)..." oninput="filterDestinations(this.value)" onkeydown="if(event.key==='Enter' && this.value.trim()) selectDestination(this.value.trim())">
               </div>
             </div>
 
-            <!-- Quick 1-Tap Section -->
             <div>
               <div style="font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 3px;">Langsung ke kampus?</div>
               <div style="font: var(--type-caption); color: var(--text-secondary); margin-bottom: 10px;">Ketuk sekali untuk langsung membandingkan tarif.</div>
 
-              <div style="display: flex; flex-direction: column; gap: 8px;">
-                <div class="history-item history-item--featured" onclick="selectDestination('Kampus')">
-                  <div class="history-pin">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
-                  </div>
-                  <div style="flex: 1;">
-                    <div style="font: var(--type-body-strong); font-size: 15.5px; display: flex; align-items: center; gap: 6px;">
-                      <span>Kampus</span>
-                      <span class="atom-badge atom-badge--subtle">Sering dituju</span>
-                    </div>
-                    <div style="font: var(--type-caption); color: var(--text-secondary);">Gedung Kuliah Utama &bull; 3,2 km</div>
-                  </div>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
-                </div>
-
-                <div class="history-item" style="background: var(--surface);" onclick="selectDestination('Perpustakaan Kota')">
-                  <div class="history-pin">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  </div>
-                  <div style="flex: 1;">
-                    <div style="font: var(--type-small); font-weight: 600;">Perpustakaan Kota</div>
-                    <div style="font: var(--type-caption); color: var(--text-secondary);">Jl. Diponegoro No. 8 &bull; 4,1 km</div>
-                  </div>
-                </div>
-
-                <div class="history-item" style="background: var(--surface);" onclick="selectDestination('Stasiun Kota')">
-                  <div class="history-pin">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  </div>
-                  <div style="flex: 1;">
-                    <div style="font: var(--type-small); font-weight: 600;">Stasiun Kota</div>
-                    <div style="font: var(--type-caption); color: var(--text-secondary);">Pintu Selatan &bull; 5,4 km</div>
-                  </div>
-                </div>
+              <div style="display: flex; flex-direction: column; gap: 8px;" id="destList">
+                <!-- Populated & live-filtered by JS -->
               </div>
             </div>
           </div>
         </section>
 
         <!-- ==================================================================
-             LAYAR 4: PILIH TARIF (+ Loading, E1 Hemat Ramai, Error)
+             LAYAR 4: PILIH TARIF (+ Loading, E1, Error, Collapsible Sheet, Promo)
              ================================================================== -->
         <section class="screen-view" id="screen-fare" data-layer="Layar/PilihTarif">
-          <!-- Floating Status + Map Controls -->
           <div class="status-bar" style="position: absolute; top: 0; left: 0; right: 0; z-index: 50;">
             <span>07:45</span>
             <div class="status-icons">
@@ -1763,45 +1231,49 @@
           </div>
 
           <div class="map-float-top">
-            <button class="icon-btn icon-btn--glass" onclick="goToScreen('screen-dest')" aria-label="Kembali ke Pilih Tujuan">
+            <button class="icon-btn icon-btn--glass" onclick="goToScreen('screen-dest','back')" aria-label="Kembali ke Pilih Tujuan">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <button class="map-chip" onclick="openPreferences('screen-fare', true)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span>Batas +<span id="mapLimitBadge">3</span> mnt</span>
-            </button>
+            <div style="display: flex; gap: 6px;">
+              <button class="map-chip" onclick="toggleMapZoom()" title="Zoom Peta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span id="zoomLabel">Fokus</span>
+              </button>
+              <button class="map-chip" onclick="openPreferences('screen-fare', true)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>+<span id="mapLimitBadge">3</span> mnt</span>
+              </button>
+            </div>
           </div>
 
-          <!-- Lush Modern Vector Map -->
-          <div class="map-area" data-layer="Organism/MapPreview">
-            <svg viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Lush Interactive Map -->
+          <div class="map-area" data-layer="Organism/MapPreview" onclick="toggleMapZoom()">
+            <svg id="fareMapSvg" viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="360" height="300" fill="#EDF2EF"/>
-              <!-- Soft organic parks -->
               <path d="M-10 30C45 10 95 45 88 110C80 165 25 170 -10 140Z" fill="#D5EBDD"/>
               <path d="M250 155C305 140 370 165 370 240L240 250C225 215 225 170 250 155Z" fill="#D5EBDD"/>
-              <!-- Subtle river/canal -->
               <path d="M-20 235C60 225 145 255 235 235C295 220 335 230 380 218" stroke="#CFEAF7" stroke-width="16" stroke-linecap="round"/>
-              <!-- Urban building blocks -->
               <rect x="118" y="34" width="66" height="44" rx="8" fill="#E3E9E6"/>
               <rect x="200" y="34" width="54" height="44" rx="8" fill="#E3E9E6"/>
               <rect x="130" y="132" width="76" height="48" rx="8" fill="#E3E9E6"/>
-              <!-- Crisp curved & straight streets -->
               <path d="M-10 104H370" stroke="#FFFFFF" stroke-width="12"/>
               <path d="M104 -10V290" stroke="#FFFFFF" stroke-width="11"/>
               <path d="M268 -10V290" stroke="#FFFFFF" stroke-width="10"/>
               <path d="M-10 198Q180 184 370 202" stroke="#FFFFFF" stroke-width="9"/>
-              <!-- Route shadow & live animated path -->
               <path d="M74 194H104V104H268V132" stroke="rgba(11, 110, 79, 0.22)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M74 194H104V104H268V132" stroke="#0B6E4F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
               <path class="route-animated" d="M74 194H104V104H268V132" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Pickup pin (Kost Raka) -->
+              <!-- Nearby moving scooters -->
+              <circle id="ambientScooter1" cx="132" cy="104" r="5" fill="#0F8A63" stroke="#FFFFFF" stroke-width="2"/>
+              <circle id="ambientScooter2" cx="212" cy="196" r="5" fill="#0F8A63" stroke="#FFFFFF" stroke-width="2"/>
+              <!-- Pickup -->
               <circle class="pulse-ring" cx="74" cy="194" r="12" fill="#0B6E4F"/>
               <circle cx="74" cy="194" r="7" fill="#0B6E4F" stroke="#FFFFFF" stroke-width="2.5"/>
               <g filter="drop-shadow(0 3px 6px rgba(15,23,42,0.14))">
                 <rect x="28" y="156" width="92" height="24" rx="12" fill="#FFFFFF"/>
                 <text x="74" y="172" font-family="Inter" font-size="11" font-weight="700" fill="#1A1A1A" text-anchor="middle">Kost Raka</text>
               </g>
-              <!-- Destination pin (Kampus) -->
+              <!-- Destination -->
               <circle cx="268" cy="132" r="7" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.5"/>
               <g filter="drop-shadow(0 3px 6px rgba(15,23,42,0.14))">
                 <rect x="226" y="94" width="84" height="24" rx="12" fill="#1A1A1A"/>
@@ -1810,15 +1282,17 @@
             </svg>
           </div>
 
-          <!-- Bottom Sheet: Panel Pemilihan Tarif (Thumb Zone) -->
-          <div class="bottom-sheet" data-layer="Organism/PanelPemilihanTarif">
-            <div class="sheet-handle"></div>
+          <!-- Bottom Sheet -->
+          <div class="bottom-sheet" id="fareSheet" data-layer="Organism/PanelPemilihanTarif">
+            <button class="sheet-handle-btn" onclick="toggleFareSheetCompact()" aria-label="Buka atau perkecil panel">
+              <span class="sheet-handle"></span>
+            </button>
 
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
               <div>
                 <div style="font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -0.015em;">Pilih Tarif GoRide</div>
                 <div style="font: var(--type-caption); color: var(--text-secondary);">
-                  Kost Raka &rarr; <span id="sheetDestName">Kampus</span> &bull; 3,2 km
+                  Kost Raka &rarr; <span id="sheetDestName">Kampus</span> &bull; <span id="sheetDestDist">3,2 km</span>
                 </div>
               </div>
               <button type="button" class="inline-action-link" style="color: var(--primary); margin-top: 3px;" onclick="openPreferences('screen-fare', true)">
@@ -1826,7 +1300,7 @@
               </button>
             </div>
 
-            <!-- E1 Warning Banner (Menonjol & Informatif + Ubah batas) -->
+            <!-- E1 Warning Banner -->
             <div class="warning-banner" id="e1Banner" style="display: none;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink: 0; margin-top: 1px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               <div>
@@ -1840,14 +1314,11 @@
 
             <!-- NORMAL & E1 PANEL -->
             <div id="farePanelNormal" style="display: flex; flex-direction: column; gap: 10px;">
-              <!-- 2 Equal-Weight Cards — Urutan dikunci: Cepat (kiri), Hemat (kanan) -->
+              <!-- Urutan dikunci: Cepat (kiri), Hemat (kanan) -->
               <div class="cards-grid">
-                <!-- KARTU 1 (KIRI): CEPAT -->
-                <button type="button" class="tariff-card" id="cardCepat" onclick="selectTariff('cepat')" data-layer="Molekul/KartuOpsiTarif/Cepat">
+                <button type="button" class="tariff-card" id="cardCepat" onclick="selectTariff('cepat', event)" data-layer="Molekul/KartuOpsiTarif/Cepat">
                   <div>
-                    <div class="tariff-card__top">
-                      <span class="tariff-card__label">Cepat</span>
-                    </div>
+                    <div class="tariff-card__label">Cepat</div>
                     <div class="tariff-card__price" id="priceCepat">Rp11.500</div>
                     <div class="tariff-card__eta">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -1867,12 +1338,9 @@
                   </div>
                 </button>
 
-                <!-- KARTU 2 (KANAN): HEMAT -->
-                <button type="button" class="tariff-card is-selected" id="cardHemat" onclick="selectTariff('hemat')" data-layer="Molekul/KartuOpsiTarif/Hemat">
+                <button type="button" class="tariff-card is-selected" id="cardHemat" onclick="selectTariff('hemat', event)" data-layer="Molekul/KartuOpsiTarif/Hemat">
                   <div>
-                    <div class="tariff-card__top">
-                      <span class="tariff-card__label">Hemat</span>
-                    </div>
+                    <div class="tariff-card__label">Hemat</div>
                     <div class="tariff-card__price" id="priceHemat">Rp7.000</div>
                     <div class="tariff-card__eta">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -1893,7 +1361,7 @@
                 </button>
               </div>
 
-              <!-- Strip Selisih (Mudah dibaca; biaya tambahan netral/amber, bukan hijau) -->
+              <!-- Strip Selisih -->
               <div class="strip-selisih" id="stripSelisih" data-layer="Molekul/StripSelisih">
                 <div class="strip-metrics" id="stripMetrics">
                   <span>Hemat <strong class="strip-metric-strong">Rp4.500</strong></span>
@@ -1908,14 +1376,14 @@
                 <button type="button" class="default-prompt__btn" onclick="makeHematDefault()">Jadikan default</button>
               </div>
 
-              <!-- Payment Row + Termasuk Promo -->
-              <div class="payment-row">
+              <!-- Interactive Payment & Promo Row -->
+              <div class="payment-row" onclick="openModal('modalPayment')">
                 <div class="payment-row__left">
-                  <span class="gopay-pill">G</span>
-                  <span style="font-weight: 600;">GoPay</span>
-                  <span style="color: var(--text-secondary); font-variant-numeric: tabular-nums;">&bull; Rp150.000</span>
+                  <span class="gopay-pill" id="farePayBadge">G</span>
+                  <span style="font-weight: 600;" id="farePayName">GoPay</span>
+                  <span style="color: var(--text-secondary); font-variant-numeric: tabular-nums;" id="farePayBal">&bull; Rp150.000</span>
                 </div>
-                <span style="font: var(--type-caption); color: var(--text-secondary);">Termasuk promo</span>
+                <span style="font: var(--type-caption); color: var(--primary); font-weight: 600;" id="farePromoLabel">Termasuk promo ›</span>
               </div>
 
               <!-- Primary Action Button -->
@@ -1960,12 +1428,11 @@
               </div>
               <button class="atom-button atom-button--primary" onclick="retryLoadFare()">Coba lagi</button>
             </div>
-
           </div>
         </section>
 
         <!-- ==================================================================
-             LAYAR 5: DRIVER DITEMUKAN
+             LAYAR 5: DRIVER DITEMUKAN (Live Moving Driver + Interactive Chat!)
              ================================================================== -->
         <section class="screen-view" id="screen-driver" data-layer="Layar/DriverDitemukan">
           <div class="status-bar" style="position: absolute; top: 0; left: 0; right: 0; z-index: 50;">
@@ -1977,24 +1444,23 @@
           </div>
 
           <div class="map-float-top">
-            <button class="icon-btn icon-btn--glass" onclick="goToScreen('screen-home')" aria-label="Kembali ke Beranda">
+            <button class="icon-btn icon-btn--glass" onclick="goToScreen('screen-home','back')" aria-label="Kembali ke Beranda">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
             <div class="map-chip" style="cursor: default;">
               <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981;"></span>
-              <span>Driver aktif</span>
+              <span id="liveDriverChip">Driver bergerak</span>
             </div>
           </div>
 
-          <!-- Driver Live Map -->
+          <!-- Driver Live Animated Map -->
           <div class="map-area">
-            <svg viewBox="0 0 360 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg id="driverMapSvg" viewBox="0 0 360 340" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="360" height="340" fill="#EDF2EF"/>
               <path d="M-10 40C45 20 95 55 88 120C80 175 25 180 -10 150Z" fill="#D5EBDD"/>
               <path d="M250 175C305 160 370 185 370 260L240 270C225 235 225 190 250 175Z" fill="#D5EBDD"/>
               <path d="M-20 265C60 255 145 285 235 265C295 250 335 260 380 248" stroke="#CFEAF7" stroke-width="16" stroke-linecap="round"/>
               <path d="M-10 116H370M116 -10V330M262 -10V330" stroke="#FFFFFF" stroke-width="11"/>
-              <!-- Live route to user -->
               <path d="M262 192H116V116H78" stroke="rgba(11, 110, 79, 0.22)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M262 192H116V116H78" stroke="#0B6E4F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
               <path class="route-animated" d="M262 192H116V116H78" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2004,23 +1470,25 @@
                 <rect x="32" y="78" width="92" height="24" rx="12" fill="#FFFFFF"/>
                 <text x="78" y="94" font-family="Inter" font-size="11" font-weight="700" fill="#1A1A1A" text-anchor="middle">Kost Raka</text>
               </g>
-              <!-- Driver marker -->
-              <circle class="pulse-ring" cx="262" cy="192" r="14" fill="#0B6E4F"/>
-              <circle cx="262" cy="192" r="13" fill="#0B6E4F" stroke="#FFFFFF" stroke-width="3"/>
-              <circle cx="262" cy="192" r="4.5" fill="#FFFFFF"/>
+              <!-- Live Moving Driver Marker -->
+              <g id="liveDriverPin" style="transition: transform 900ms linear;">
+                <circle class="pulse-ring" cx="262" cy="192" r="14" fill="#0B6E4F"/>
+                <circle cx="262" cy="192" r="13" fill="#0B6E4F" stroke="#FFFFFF" stroke-width="3"/>
+                <circle cx="262" cy="192" r="4.5" fill="#FFFFFF"/>
+              </g>
             </svg>
           </div>
 
           <!-- Driver Bottom Sheet -->
           <div class="bottom-sheet" id="driverSheet" data-layer="Organism/BottomSheetDriver">
-            <div class="sheet-handle"></div>
+            <div class="sheet-handle-btn" style="cursor:default;"><span class="sheet-handle"></span></div>
 
             <div style="display: flex; justify-content: space-between; align-items: baseline;">
               <div>
                 <div style="font-family: var(--font-display); font-size: 21px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em;" id="driverEtaTitle">Tiba 6 menit lagi</div>
                 <div style="font: var(--type-caption); color: var(--text-secondary);" id="driverServiceSub">GoRide Hemat &bull; Rp7.000 (termasuk promo)</div>
               </div>
-              <span class="atom-badge atom-badge--subtle">Menuju lokasi</span>
+              <span class="atom-badge atom-badge--subtle" id="driverStatusBadge">Menuju lokasi</span>
             </div>
 
             <div class="driver-card">
@@ -2043,8 +1511,8 @@
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-              <button class="atom-button atom-button--secondary" onclick="showToast('Membuka chat dengan Ahmad Pratama')">Hubungi</button>
-              <button class="atom-button atom-button--primary" onclick="showToast('Melacak posisi driver secara langsung')">Lacak</button>
+              <button class="atom-button atom-button--secondary" onclick="openModal('modalChat')">Hubungi</button>
+              <button class="atom-button atom-button--primary" onclick="focusDriverOnMap()">Lacak</button>
             </div>
           </div>
         </section>
@@ -2053,30 +1521,26 @@
     </div>
 
     <!-- ======================================================================
-         CHECKLIST REVISI W12 & W13 (Desktop Inspector)
+         SIDEBAR GUIDE (Desktop)
          ====================================================================== -->
     <aside class="spec-panel">
       <div class="spec-section">
-        <h3>Revisi Reviewer W12</h3>
+        <h3>Coba Interaksi Langsung</h3>
         <ul class="check-list">
-          <li><span class="check-dot">✓</span><span>Badge E1 diganti <strong>"Melewati batas"</strong> (amber).</span></li>
-          <li><span class="check-dot">✓</span><span>Strip biaya tambahan pakai <strong>netral / amber</strong>, bukan hijau.</span></li>
-          <li><span class="check-dot">✓</span><span>Shortcut <strong>"Ubah batas"</strong> &amp; <strong>"Jadikan Hemat default?"</strong> di alur pesan.</span></li>
-          <li><span class="check-dot">✓</span><span>Urutan kartu dikunci: <strong>Cepat &rarr; Hemat</strong>.</span></li>
-          <li><span class="check-dot">✓</span><span>Penanda Beranda sebut layanan: <strong>"GoRide: Hemat aktif"</strong>.</span></li>
-          <li><span class="check-dot">✓</span><span>Keterangan <strong>"Termasuk promo"</strong> di panel tarif.</span></li>
-          <li><span class="check-dot">✓</span><span>Istilah <strong>"waktu tunggu"</strong> + penjelasan bawah slider.</span></li>
-          <li><span class="check-dot">✓</span><span>Jarak ikon pencarian &amp; teks di Beranda <strong>10 dp</strong> (8–12 dp).</span></li>
+          <li><span class="check-dot">✦</span><span><strong>Beranda:</strong> Coba semua tab bawah (<em>Promo, Aktivitas, Chat</em>), klik <em>Top Up</em> GoPay, atau 1-tap <em>Kampus →</em>.</span></li>
+          <li><span class="check-dot">✦</span><span><strong>Pilih Tujuan:</strong> Ketik alamat bebas di kolom pencarian untuk filter real-time.</span></li>
+          <li><span class="check-dot">✦</span><span><strong>Pilih Tarif:</strong> Ketuk kartu (efek ripple + spring), klik baris <em>GoPay</em> untuk toggle Promo 10% live, atau klik peta untuk zoom.</span></li>
+          <li><span class="check-dot">✦</span><span><strong>Driver:</strong> Lihat motor driver bergerak di peta &amp; coba chat cepat lewat tombol <em>Hubungi</em>.</span></li>
         </ul>
       </div>
 
       <div class="spec-section">
-        <h3>Perbaikan Usability Test W13</h3>
+        <h3>Kepatuhan W12 &amp; W13</h3>
         <ul class="check-list">
-          <li><span class="check-dot">✓</span><span><strong>Major:</strong> Selisih harga &amp; waktu tunggu pakai pemisah tegas &amp; angka bold tabular.</span></li>
-          <li><span class="check-dot">✓</span><span><strong>Major:</strong> Banner alasan pindah ke Cepat menonjol dengan aksen kiri &amp; detail angka.</span></li>
-          <li><span class="check-dot">✓</span><span>Ringkasan <strong>"Hemat, maksimal +3 menit"</strong> setelah disimpan.</span></li>
-          <li><span class="check-dot">✓</span><span>Opsi terpilih tegas (border 2.5px + radio centang + label <em>Dipilih</em>) &amp; CTA menampilkan harga.</span></li>
+          <li><span class="check-dot">✓</span><span>Urutan terkunci <strong>Cepat &rarr; Hemat</strong> (Equal Weight).</span></li>
+          <li><span class="check-dot">✓</span><span>Badge E1 <strong>"Melewati batas"</strong> + banner alasan menonjol + <em>Ubah batas</em>.</span></li>
+          <li><span class="check-dot">✓</span><span>Strip biaya tambahan <strong>netral/amber</strong> (bukan hijau) &amp; angka mudah dibaca.</span></li>
+          <li><span class="check-dot">✓</span><span>Istilah <strong>waktu tunggu</strong>, ringkasan <strong>Hemat, maksimal +3 menit</strong>, &amp; harga di CTA.</span></li>
         </ul>
       </div>
     </aside>
@@ -2088,8 +1552,14 @@
       screen: 'screen-home',
       prefReturnScreen: 'screen-home',
       destination: 'Kampus',
-      fareScenario: 'normal', // 'normal' | 'loading' | 'edge1' | 'error'
-      selectedTariff: 'hemat', // 'cepat' | 'hemat'
+      destinationDist: '3,2 km',
+      fareScenario: 'normal',
+      selectedTariff: 'hemat',
+      promoActive: true,
+      paymentMethod: 'GoPay',
+      gopayBalance: 150000,
+      mapZoomed: false,
+      sheetCompact: false,
       prefs: {
         goride: 'hemat',
         gocar: 'hemat',
@@ -2097,20 +1567,30 @@
         gofood: 'cepat',
         waitLimit: 3
       },
-      fares: {
-        normal: {
-          cepat: { price: 11500, eta: 4 },
-          hemat: { price: 7000, eta: 6 }
-        },
-        edge1: {
-          cepat: { price: 11500, eta: 4 },
-          hemat: { price: 7000, eta: 12 }
-        }
-      }
+      baseFares: {
+        cepat: 11500,
+        hemat: 7000
+      },
+      destinations: [
+        { name: 'Kampus', sub: 'Gedung Kuliah Utama', dist: '3,2 km', featured: true, cepat: 11500, hemat: 7000 },
+        { name: 'Perpustakaan Kota', sub: 'Jl. Diponegoro No. 8', dist: '4,1 km', featured: false, cepat: 13500, hemat: 8500 },
+        { name: 'Stasiun Kota', sub: 'Pintu Selatan', dist: '5,4 km', featured: false, cepat: 16000, hemat: 11000 },
+        { name: 'Mall Grand Sentral', sub: 'Lobby Barat', dist: '4,6 km', featured: false, cepat: 14500, hemat: 9500 }
+      ]
     };
 
     function formatRp(n) {
-      return 'Rp' + n.toLocaleString('id-ID');
+      return 'Rp' + Math.round(n).toLocaleString('id-ID');
+    }
+
+    function getCurrentFares() {
+      const isE1 = state.fareScenario === 'edge1';
+      const mult = state.promoActive ? 1 : 1.12;
+      const round500 = v => Math.round(v / 500) * 500;
+      return {
+        cepat: { price: round500(state.baseFares.cepat * mult), eta: 4 },
+        hemat: { price: round500(state.baseFares.hemat * mult), eta: isE1 ? 12 : 6 }
+      };
     }
 
     function prefSummaryString() {
@@ -2128,8 +1608,7 @@
     function syncPreferenceLabels() {
       const mode = state.prefs.goride === 'hemat' ? 'Hemat' : 'Cepat';
       const lim = state.prefs.waitLimit;
-      document.getElementById('homePrefLabel').textContent =
-        `GoRide: ${mode} aktif • maks. +${lim} mnt`;
+      document.getElementById('homePrefLabel').textContent = `GoRide: ${mode} aktif • maks. +${lim} mnt`;
       document.getElementById('savedSummaryText').textContent = prefSummaryString();
       document.getElementById('mapLimitBadge').textContent = lim;
       document.getElementById('e1LimitVal').textContent = lim;
@@ -2142,11 +1621,15 @@
       });
     }
 
-    function goToScreen(screenId) {
+    function goToScreen(screenId, direction = 'fade') {
       state.screen = screenId;
-      document.querySelectorAll('.screen-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.screen-view').forEach(el => {
+        el.classList.remove('active', 'anim-forward', 'anim-back', 'anim-fade');
+      });
       const target = document.getElementById(screenId);
-      if (target) target.classList.add('active');
+      if (target) {
+        target.classList.add('active', `anim-${direction}`);
+      }
 
       if (screenId === 'screen-fare') {
         const navKey = state.fareScenario === 'normal' ? 'screen-fare'
@@ -2164,34 +1647,92 @@
         sheet.classList.remove('sheet-slide-up');
         void sheet.offsetWidth;
         sheet.classList.add('sheet-slide-up');
+        startDriverAnimation();
+      } else {
+        stopDriverAnimation();
       }
     }
 
+    /* Modals */
+    function openModal(id) {
+      document.getElementById(id).classList.add('show');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+
+    /* Home Tabs */
+    function switchHomeTab(tabName) {
+      document.querySelectorAll('.home-tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+
+      const titles = {
+        beranda: ['Selamat pagi,', 'Hai, Raka'],
+        promo: ['Penawaran aktif,', 'Promo Untukmu'],
+        aktivitas: ['Riwayat perjalanan,', 'Aktivitas'],
+        chat: ['Pesan terbaru,', 'Chat Driver']
+      };
+      document.getElementById('homeSubtitle').textContent = titles[tabName][0];
+      document.getElementById('homeTitle').textContent = titles[tabName][1];
+    }
+
+    /* GoPay Top Up */
+    function doTopUp(amount) {
+      state.gopayBalance += amount;
+      const formatted = formatRp(state.gopayBalance);
+      document.getElementById('homeGopayBal').textContent = formatted;
+      document.getElementById('topUpCurrentBal').textContent = formatted;
+      document.getElementById('payModalBal').textContent = `• ${formatted}`;
+      if (state.paymentMethod === 'GoPay') {
+        document.getElementById('farePayBal').textContent = `• ${formatted}`;
+      }
+      showToast(`Top Up ${formatRp(amount)} berhasil`);
+      closeModal('modalTopUp');
+    }
+
+    /* Payment & Promo Drawer */
+    function togglePromo() {
+      state.promoActive = !state.promoActive;
+      document.getElementById('promoToggle').classList.toggle('on', state.promoActive);
+      document.getElementById('farePromoLabel').textContent = state.promoActive ? 'Termasuk promo ›' : 'Promo nonaktif ›';
+      renderFareScreen();
+      showToast(state.promoActive ? 'Promo 10% diterapkan' : 'Promo dinonaktifkan');
+    }
+
+    function selectPayment(method) {
+      state.paymentMethod = method;
+      const isGoPay = method === 'GoPay';
+      document.getElementById('payCheckGoPay').textContent = isGoPay ? '✓' : '';
+      document.getElementById('payCheckTunai').textContent = isGoPay ? '' : '✓';
+      document.getElementById('payOptGoPay').style.borderColor = isGoPay ? 'var(--primary)' : 'var(--border-soft)';
+      document.getElementById('payOptTunai').style.borderColor = isGoPay ? 'var(--border-soft)' : 'var(--primary)';
+
+      document.getElementById('farePayBadge').textContent = isGoPay ? 'G' : 'Rp';
+      document.getElementById('farePayBadge').style.background = isGoPay
+        ? 'linear-gradient(135deg, #00AED6 0%, #0086B3 100%)' : '#0B6E4F';
+      document.getElementById('farePayName').textContent = method;
+      document.getElementById('farePayBal').textContent = isGoPay ? `• ${formatRp(state.gopayBalance)}` : '• Bayar langsung';
+      showToast(`Metode pembayaran: ${method}`);
+    }
+
+    /* Preferences */
     function openPreferences(returnTo, focusSlider = false) {
       state.prefReturnScreen = returnTo || 'screen-home';
-      goToScreen('screen-pref');
+      goToScreen('screen-pref', 'forward');
       const box = document.getElementById('sliderBox');
       box.classList.toggle('is-focused', focusSlider);
-      if (focusSlider) {
-        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      if (focusSlider) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function goBackFromPref() {
-      goToScreen(state.prefReturnScreen || 'screen-home');
+      goToScreen(state.prefReturnScreen || 'screen-home', 'back');
     }
 
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastText').textContent = message;
-      toast.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-    }
-
-    /* Preferensi Tarif */
     function setPref(service, value) {
       state.prefs[service] = value;
+      const grp = document.getElementById(`seg-${service}`);
+      grp.dataset.val = value;
       document.getElementById(`pref-${service}-cepat`).classList.toggle('active', value === 'cepat');
       document.getElementById(`pref-${service}-hemat`).classList.toggle('active', value === 'hemat');
       syncPreferenceLabels();
@@ -2208,36 +1749,89 @@
     function savePreferences() {
       syncPreferenceLabels();
       showToast(`Tersimpan: ${prefSummaryString()}`);
-      goToScreen(state.prefReturnScreen || 'screen-home');
+      goToScreen(state.prefReturnScreen || 'screen-home', 'back');
     }
 
     function makeHematDefault() {
-      state.prefs.goride = 'hemat';
-      document.getElementById('pref-goride-hemat').classList.add('active');
-      document.getElementById('pref-goride-cepat').classList.remove('active');
-      syncPreferenceLabels();
+      setPref('goride', 'hemat');
       renderFareScreen();
-      showToast(`Tersimpan: ${prefSummaryString()}`);
     }
 
-    /* Pilih Tujuan */
-    function selectDestination(destName) {
+    /* Live Search Destinations */
+    function filterDestinations(query = '') {
+      const q = query.trim().toLowerCase();
+      const list = document.getElementById('destList');
+      const matches = state.destinations.filter(d =>
+        d.name.toLowerCase().includes(q) || d.sub.toLowerCase().includes(q)
+      );
+
+      let html = matches.map(d => `
+        <div class="history-item ${d.featured ? 'history-item--featured' : ''}" style="${d.featured ? '' : 'background:var(--surface);'}" onclick="selectDestination('${d.name}', '${d.dist}', ${d.cepat}, ${d.hemat})">
+          <div class="history-pin">
+            ${d.featured
+              ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>'
+              : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'}
+          </div>
+          <div style="flex:1;">
+            <div style="font:${d.featured ? 'var(--type-body-strong)' : 'var(--type-small)'}; font-weight:${d.featured ? '700' : '600'}; display:flex; align-items:center; gap:6px;">
+              <span>${d.name}</span>
+              ${d.featured ? '<span class="atom-badge atom-badge--subtle">Sering dituju</span>' : ''}
+            </div>
+            <div style="font:var(--type-caption); color:var(--text-secondary);">${d.sub} &bull; ${d.dist}</div>
+          </div>
+          ${d.featured ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>' : ''}
+        </div>
+      `).join('');
+
+      if (q && matches.length === 0) {
+        html = `
+          <div class="history-item history-item--featured" onclick="selectDestination('${query.trim()}', '3,8 km', 12500, 8000)">
+            <div class="history-pin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div style="flex:1;">
+              <div style="font:var(--type-body-strong);">${query.trim()}</div>
+              <div style="font:var(--type-caption); color:var(--text-secondary);">Pilih sebagai tujuan baru &bull; 3,8 km</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>`;
+      }
+      list.innerHTML = html;
+    }
+
+    function selectDestination(destName, dist = '3,2 km', cepat = 11500, hemat = 7000) {
       state.destination = destName;
-      document.getElementById('mapDestLabel').textContent = destName;
+      state.destinationDist = dist;
+      state.baseFares = { cepat, hemat };
+      document.getElementById('mapDestLabel').textContent = destName.length > 12 ? destName.slice(0, 11) + '…' : destName;
       document.getElementById('sheetDestName').textContent = destName;
+      document.getElementById('sheetDestDist').textContent = dist;
       setFareScenario('normal');
     }
 
-    /* Pilih Tarif */
+    /* Fare Screen & Map Interactions */
     function setFareScenario(scenario) {
       state.fareScenario = scenario;
+      const data = getCurrentFares();
       if (scenario === 'normal') {
         state.selectedTariff = state.prefs.goride;
       } else if (scenario === 'edge1') {
-        const diffMin = state.fares.edge1.hemat.eta - state.fares.edge1.cepat.eta;
+        const diffMin = data.hemat.eta - data.cepat.eta;
         state.selectedTariff = diffMin > state.prefs.waitLimit ? 'cepat' : state.prefs.goride;
       }
-      goToScreen('screen-fare');
+      goToScreen('screen-fare', 'forward');
+    }
+
+    function toggleMapZoom() {
+      state.mapZoomed = !state.mapZoomed;
+      const svg = document.getElementById('fareMapSvg');
+      svg.style.transform = state.mapZoomed ? 'scale(1.22) translate(-12px, -8px)' : 'scale(1)';
+      document.getElementById('zoomLabel').textContent = state.mapZoomed ? 'Reset' : 'Fokus';
+    }
+
+    function toggleFareSheetCompact() {
+      state.sheetCompact = !state.sheetCompact;
+      const cards = document.querySelector('#farePanelNormal .cards-grid');
+      if (cards) cards.style.display = state.sheetCompact ? 'none' : 'grid';
+      showToast(state.sheetCompact ? 'Peta diperluas — ketuk garis atas untuk buka lagi' : 'Panel tarif dibuka');
     }
 
     function renderFareScreen() {
@@ -2251,18 +1845,12 @@
       errorEl.style.display = 'none';
       e1Banner.style.display = 'none';
 
-      if (state.fareScenario === 'loading') {
-        loadingEl.style.display = 'flex';
-        return;
-      }
-      if (state.fareScenario === 'error') {
-        errorEl.style.display = 'block';
-        return;
-      }
+      if (state.fareScenario === 'loading') { loadingEl.style.display = 'flex'; return; }
+      if (state.fareScenario === 'error') { errorEl.style.display = 'block'; return; }
 
       normalEl.style.display = 'flex';
+      const data = getCurrentFares();
       const isE1 = state.fareScenario === 'edge1';
-      const data = isE1 ? state.fares.edge1 : state.fares.normal;
       const diffMin = data.hemat.eta - data.cepat.eta;
       const exceedsLimit = isE1 && diffMin > state.prefs.waitLimit;
 
@@ -2288,18 +1876,33 @@
         badgeCepat.style.display = state.prefs.goride === 'cepat' ? 'inline-flex' : 'none';
       }
 
-      updateTariffSelectionUI();
+      updateTariffSelectionUI(false);
     }
 
-    function selectTariff(option) {
+    function spawnRipple(card, evt) {
+      if (!evt) return;
+      const rect = card.getBoundingClientRect();
+      const dot = document.createElement('span');
+      dot.className = 'ripple-dot';
+      const size = Math.max(rect.width, rect.height) * 0.5;
+      dot.style.width = dot.style.height = `${size}px`;
+      dot.style.left = `${evt.clientX - rect.left - size / 2}px`;
+      dot.style.top = `${evt.clientY - rect.top - size / 2}px`;
+      card.appendChild(dot);
+      setTimeout(() => dot.remove(), 520);
+    }
+
+    function selectTariff(option, evt) {
       state.selectedTariff = option;
-      updateTariffSelectionUI();
+      const card = document.getElementById(option === 'hemat' ? 'cardHemat' : 'cardCepat');
+      spawnRipple(card, evt);
+      updateTariffSelectionUI(true);
     }
 
-    function updateTariffSelectionUI() {
+    function updateTariffSelectionUI(animatePop = false) {
       const isHemat = state.selectedTariff === 'hemat';
+      const data = getCurrentFares();
       const isE1 = state.fareScenario === 'edge1';
-      const data = isE1 ? state.fares.edge1 : state.fares.normal;
       const diffRp = formatRp(data.cepat.price - data.hemat.price);
       const diffMin = data.hemat.eta - data.cepat.eta;
       const exceedsLimit = isE1 && diffMin > state.prefs.waitLimit;
@@ -2315,7 +1918,7 @@
       const metrics = document.getElementById('stripMetrics');
       const btnText = document.getElementById('btnPesanText');
 
-      strip.classList.remove('is-neutral', 'is-warning');
+      strip.classList.remove('is-neutral', 'is-warning', 'strip-pop');
 
       if (isHemat) {
         btnText.textContent = `Pesan GoRide Hemat • ${formatRp(data.hemat.price)}`;
@@ -2340,36 +1943,120 @@
           `<span>Lebih cepat <strong class="strip-metric-strong">${diffMin} menit</strong></span>`;
       }
 
-      const promptEl = document.getElementById('makeHematDefaultPrompt');
-      promptEl.style.display = (isHemat && state.prefs.goride !== 'hemat') ? 'flex' : 'none';
+      if (animatePop) {
+        void strip.offsetWidth;
+        strip.classList.add('strip-pop');
+      }
+
+      document.getElementById('makeHematDefaultPrompt').style.display =
+        (isHemat && state.prefs.goride !== 'hemat') ? 'flex' : 'none';
     }
 
     function placeOrder() {
       const btn = document.getElementById('btnPesan');
+      const isHemat = state.selectedTariff === 'hemat';
+      const data = getCurrentFares();
+      const chosen = isHemat ? data.hemat : data.cepat;
+
       btn.classList.add('is-loading');
+      document.getElementById('searchingText').textContent = `Mencari driver GoRide ${isHemat ? 'Hemat' : 'Cepat'}...`;
+      document.getElementById('searchingOverlay').classList.add('show');
 
       setTimeout(() => {
         btn.classList.remove('is-loading');
-        const isHemat = state.selectedTariff === 'hemat';
-        const isE1 = state.fareScenario === 'edge1';
-        const data = isE1 ? state.fares.edge1 : state.fares.normal;
-        const chosen = isHemat ? data.hemat : data.cepat;
+        document.getElementById('searchingOverlay').classList.remove('show');
 
         document.getElementById('driverEtaTitle').textContent = `Tiba ${chosen.eta} menit lagi`;
         document.getElementById('driverServiceSub').textContent =
-          `GoRide ${isHemat ? 'Hemat' : 'Cepat'} • ${formatRp(chosen.price)} (termasuk promo)`;
+          `GoRide ${isHemat ? 'Hemat' : 'Cepat'} • ${formatRp(chosen.price)} (${state.promoActive ? 'termasuk promo' : 'tarif normal'})`;
 
+        const savedRp = formatRp(data.cepat.price - data.hemat.price);
         document.getElementById('driverSavingsText').innerHTML = isHemat
-          ? 'Kamu hemat <strong>Rp4.500</strong> di perjalanan ini dan <strong>Rp36.000</strong> bulan ini.'
+          ? `Kamu hemat <strong>${savedRp}</strong> di perjalanan ini dan <strong>Rp36.000</strong> bulan ini.`
           : 'Kamu memilih <strong>GoRide Cepat</strong>. Total penghematan bulan ini tetap <strong>Rp36.000</strong>.';
 
-        goToScreen('screen-driver');
-      }, 650);
+        goToScreen('screen-driver', 'forward');
+      }, 1050);
     }
 
     function retryLoadFare() {
       setFareScenario('loading');
       setTimeout(() => setFareScenario('normal'), 900);
+    }
+
+    /* Live Moving Driver Animation on Driver Screen */
+    let driverTimer = null;
+    const driverSteps = [
+      { dx: 0, dy: 0, eta: 6, label: 'Menuju lokasi' },
+      { dx: -52, dy: 0, eta: 5, label: '800 m lagi' },
+      { dx: -110, dy: 0, eta: 4, label: '550 m lagi' },
+      { dx: -146, dy: 0, eta: 3, label: 'Belok kanan' },
+      { dx: -146, dy: -46, eta: 2, label: '250 m lagi' },
+      { dx: -146, dy: -76, eta: 1, label: 'Hampir sampai' }
+    ];
+    let driverStepIdx = 0;
+
+    function startDriverAnimation() {
+      stopDriverAnimation();
+      driverStepIdx = 0;
+      const pin = document.getElementById('liveDriverPin');
+      pin.style.transform = 'translate(0px, 0px)';
+
+      driverTimer = setInterval(() => {
+        driverStepIdx = (driverStepIdx + 1) % driverSteps.length;
+        const step = driverSteps[driverStepIdx];
+        pin.style.transform = `translate(${step.dx}px, ${step.dy}px)`;
+        document.getElementById('driverEtaTitle').textContent = `Tiba ${step.eta} menit lagi`;
+        document.getElementById('driverStatusBadge').textContent = step.label;
+      }, 2200);
+    }
+
+    function stopDriverAnimation() {
+      if (driverTimer) { clearInterval(driverTimer); driverTimer = null; }
+    }
+
+    function focusDriverOnMap() {
+      const svg = document.getElementById('driverMapSvg');
+      svg.style.transform = svg.style.transform === 'scale(1.18)' ? 'scale(1)' : 'scale(1.18)';
+      showToast('Posisi driver dipusatkan di peta');
+    }
+
+    /* Driver Chat Quick Replies */
+    function sendQuickChat(text) {
+      const list = document.getElementById('chatList');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'chat-bubble chat-bubble--user';
+      userMsg.textContent = text;
+      list.appendChild(userMsg);
+      list.scrollTop = list.scrollHeight;
+
+      setTimeout(() => {
+        const reply = document.createElement('div');
+        reply.className = 'chat-bubble chat-bubble--driver';
+        reply.textContent = 'Siap kak Raka, sebentar lagi saya sampai di depan ya!';
+        list.appendChild(reply);
+        list.scrollTop = list.scrollHeight;
+      }, 650);
+    }
+
+    /* Ambient Nearby Scooters on Fare Map */
+    setInterval(() => {
+      const s1 = document.getElementById('ambientScooter1');
+      const s2 = document.getElementById('ambientScooter2');
+      if (s1 && s2) {
+        const x1 = parseFloat(s1.getAttribute('cx'));
+        const x2 = parseFloat(s2.getAttribute('cx'));
+        s1.setAttribute('cx', x1 > 230 ? 120 : x1 + 6);
+        s2.setAttribute('cx', x2 < 120 ? 235 : x2 - 5);
+      }
+    }, 900);
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
     let gridOn = false;
@@ -2382,7 +2069,9 @@
       btn.textContent = gridOn ? 'Grid On' : '8pt Grid';
     }
 
+    // Init
     syncPreferenceLabels();
+    filterDestinations('');
   </script>
 </body>
 </html>
