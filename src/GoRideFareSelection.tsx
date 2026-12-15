@@ -2,9 +2,13 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 /**
- * GoRide Fare Selection Hi-Fi Interactive Component
- * Matches clean Figma Design System (360 x 800 dp, Inter, 8pt Grid)
- * Left Card: Cepat | Right Card: Hemat (Equal Visual Weight)
+ * GoRide Fare Selection Hi-Fi Interactive Component (Revised W12 & W13)
+ * - Locked card order: Cepat (left) -> Hemat (right)
+ * - "waktu tunggu" terminology throughout
+ * - E1 badge: "Melewati batas" (amber), prominent auto-switch banner + "Ubah batas" shortcut
+ * - Extra cost strip uses neutral / amber (never green)
+ * - Clear selected state (2.5px border + checked radio + "Dipilih") & price on primary CTA
+ * - Promo-included note & "Jadikan Hemat default?" shortcut
  */
 
 export const TOKENS = {
@@ -33,6 +37,8 @@ const sheetVariants = {
 const cardTransition = { duration: 0.15, ease: 'easeInOut' };
 
 export const GoRideFareSelection: React.FC = () => {
+  const [defaultPref, setDefaultPref] = useState<'cepat' | 'hemat'>('hemat');
+  const [waitLimit] = useState<number>(3);
   const [selectedTariff, setSelectedTariff] = useState<'cepat' | 'hemat'>('hemat');
   const [scenario, setScenario] = useState<'normal' | 'loading' | 'edge1' | 'error' | 'driver'>('normal');
   const [isOrdering, setIsOrdering] = useState(false);
@@ -45,6 +51,7 @@ export const GoRideFareSelection: React.FC = () => {
 
   const diffPrice = (fares.cepat.price - fares.hemat.price).toLocaleString('id-ID');
   const diffMin = fares.hemat.eta - fares.cepat.eta;
+  const exceedsLimit = isE1 && diffMin > waitLimit;
   const chosen = fares[selectedTariff];
 
   const handleOrder = () => {
@@ -60,15 +67,21 @@ export const GoRideFareSelection: React.FC = () => {
     setTimeout(() => setScenario('normal'), 850);
   };
 
+  const stripClass =
+    selectedTariff === 'hemat'
+      ? exceedsLimit
+        ? 'bg-[#FFF4E0] border-[#F59E0B] text-[#8A5A00]'
+        : 'bg-[#E8F3EE] border-[#0B6E4F]/20 text-[#0B6E4F]'
+      : exceedsLimit
+      ? 'bg-[#FFF4E0] border-[#F59E0B] text-[#8A5A00]'
+      : 'bg-[#F3F4F6] border-[#D1D5DB] text-[#1A1A1A]';
+
   return (
     <div className="relative w-[360px] h-[800px] bg-white rounded-[36px] overflow-hidden shadow-2xl flex flex-col font-['Inter',sans-serif] text-[#1A1A1A] select-none border border-[#2D333B]">
       {/* Status Bar */}
       <div className="h-7 px-4 flex justify-between items-center text-[11px] font-semibold bg-white">
         <span>07:45</span>
-        <div className="flex items-center gap-1.5">
-          <span>5G</span>
-          <span>100%</span>
-        </div>
+        <span>5G · 100%</span>
       </div>
 
       {/* Top Bar */}
@@ -92,7 +105,7 @@ export const GoRideFareSelection: React.FC = () => {
             onClick={() => {
               const next = isE1 ? 'normal' : 'edge1';
               setScenario(next);
-              setSelectedTariff(next === 'edge1' ? 'cepat' : 'hemat');
+              setSelectedTariff(next === 'edge1' ? 'cepat' : defaultPref);
             }}
             className="text-[12px] font-semibold text-[#0B6E4F]"
           >
@@ -101,19 +114,19 @@ export const GoRideFareSelection: React.FC = () => {
         )}
       </div>
 
-      {/* Clean Minimalist Geometric Map */}
+      {/* Minimalist Geometric Map */}
       <div className="flex-1 bg-[#F1F3F4] relative overflow-hidden">
-        <svg viewBox="0 0 360 280" fill="none" className="w-full h-full">
-          <rect width="360" height="280" fill="#F1F3F4" />
-          <rect x="16" y="16" width="90" height="64" rx="6" fill="#E8ECEF" />
-          <rect x="128" y="16" width="110" height="64" rx="6" fill="#E8ECEF" />
-          <rect x="260" y="16" width="84" height="80" rx="6" fill="#E2EDE7" />
-          <rect x="16" y="102" width="90" height="90" rx="6" fill="#E2EDE7" />
-          <rect x="128" y="102" width="110" height="90" rx="6" fill="#E8ECEF" />
-          <path d="M0 90H360M0 202H360M116 0V280M248 0V280" stroke="#FFFFFF" strokeWidth="10" />
-          <path d="M68 170H116V90H292" stroke="#0B6E4F" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="68" cy="170" r="6" fill="#0B6E4F" />
-          <circle cx="292" cy="90" r="6" fill="#1A1A1A" />
+        <svg viewBox="0 0 360 220" fill="none" className="w-full h-full">
+          <rect width="360" height="220" fill="#F1F3F4" />
+          <rect x="16" y="14" width="90" height="54" rx="6" fill="#E8ECEF" />
+          <rect x="128" y="14" width="110" height="54" rx="6" fill="#E8ECEF" />
+          <rect x="260" y="14" width="84" height="66" rx="6" fill="#E2EDE7" />
+          <rect x="16" y="90" width="90" height="80" rx="6" fill="#E2EDE7" />
+          <rect x="128" y="90" width="110" height="80" rx="6" fill="#E8ECEF" />
+          <path d="M0 78H360M0 182H360M116 0V220M248 0V220" stroke="#FFFFFF" strokeWidth="10" />
+          <path d="M68 148H116V78H292" stroke="#0B6E4F" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="68" cy="148" r="6" fill="#0B6E4F" />
+          <circle cx="292" cy="78" r="6" fill="#1A1A1A" />
         </svg>
       </div>
 
@@ -126,18 +139,27 @@ export const GoRideFareSelection: React.FC = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="bg-white rounded-t-[16px] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] p-4 pt-2.5 flex flex-col gap-3 -mt-4 relative z-20"
+            className="bg-white rounded-t-[16px] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] p-4 pt-2.5 flex flex-col gap-2.5 -mt-4 relative z-20"
           >
             <div className="w-9 h-1 bg-[#D1D5DB] rounded-full mx-auto" />
 
-            <div>
-              <div className="text-[18px] font-semibold leading-6">Pilih Tarif</div>
-              <div className="text-[12px] text-[#5F6368]">Kost Raka → Kampus • 3,2 km</div>
+            <div className="flex justify-between items-start">
+              <div>
+                <div className="text-[17px] font-semibold leading-6">Pilih Tarif</div>
+                <div className="text-[12px] text-[#5F6368]">Kost Raka → Kampus • 3,2 km</div>
+              </div>
+              <span className="text-[12px] font-bold text-[#0B6E4F] underline cursor-pointer">
+                Ubah batas (+{waitLimit} mnt)
+              </span>
             </div>
 
-            {isE1 && (
-              <div className="bg-[#FFF4E0] text-[#8A5A00] rounded-[8px] px-3 py-2.5 text-[12px] leading-[17px]">
-                <strong>Jemput Hemat 12 menit</strong>, melewati batas +3 menit. Kami pilihkan Cepat.
+            {exceedsLimit && (
+              <div className="bg-[#FFF4E0] border border-[#F59E0B] border-l-4 border-l-[#8A5A00] text-[#8A5A00] rounded-[8px] px-3 py-2.5 text-[12px] leading-[17px]">
+                <div className="font-bold text-[13px] mb-0.5">Dipilihkan Cepat otomatis</div>
+                <div>
+                  Waktu tunggu Hemat <strong>12 menit (+{diffMin} menit)</strong>, melewati batas{' '}
+                  <strong>+{waitLimit} menit</strong>. Kartu Hemat tetap bisa dipilih.
+                </div>
               </div>
             )}
 
@@ -155,7 +177,7 @@ export const GoRideFareSelection: React.FC = () => {
               </div>
             ) : (
               <>
-                {/* 2 Equal-Weight Cards (Left: Cepat, Right: Hemat) */}
+                {/* Locked Order: Cepat (Left) -> Hemat (Right) */}
                 <div className="grid grid-cols-2 gap-2">
                   {(['cepat', 'hemat'] as const).map((key) => {
                     const item = fares[key];
@@ -167,29 +189,45 @@ export const GoRideFareSelection: React.FC = () => {
                         onClick={() => setSelectedTariff(key)}
                         animate={{
                           borderColor: selected ? '#0B6E4F' : '#8D949E',
-                          borderWidth: selected ? 2 : 1,
+                          borderWidth: selected ? 2.5 : 1,
                         }}
                         transition={cardTransition}
-                        className="bg-white rounded-[8px] p-3 min-h-[132px] flex flex-col justify-between text-left cursor-pointer"
+                        className={`bg-white rounded-[8px] p-3 min-h-[138px] flex flex-col justify-between text-left cursor-pointer ${
+                          selected ? 'shadow-[0_4px_14px_rgba(11,110,79,0.14)]' : ''
+                        }`}
                       >
                         <div>
                           <div className="text-[16px] font-semibold text-[#1A1A1A]">{item.label}</div>
-                          <div className="text-[20px] font-semibold text-[#1A1A1A] leading-7 mt-0.5">
+                          <div className="text-[20px] font-semibold text-[#1A1A1A] leading-7 mt-0.5 tabular-nums">
                             {item.priceText}
                           </div>
-                          <div className="text-[12px] text-[#5F6368] mt-0.5">Jemput {item.eta} menit</div>
+                          <div className="text-[12px] text-[#5F6368] mt-0.5">Tunggu {item.eta} menit</div>
                         </div>
-                        <div className="mt-3 flex flex-col items-start gap-1.5">
-                          <span
-                            className={`w-5 h-5 rounded-full border-[1.5px] flex items-center justify-center ${
-                              selected ? 'border-[#0B6E4F] bg-[#0B6E4F]' : 'border-[#8D949E] bg-white'
-                            }`}
-                          >
-                            {selected && <span className="w-[7px] h-[7px] rounded-full bg-white" />}
-                          </span>
+                        <div className="mt-2.5 flex flex-col items-start gap-1.5">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={`w-5 h-5 rounded-full border-[1.5px] flex items-center justify-center ${
+                                selected ? 'border-[#0B6E4F] bg-[#0B6E4F]' : 'border-[#8D949E] bg-white'
+                              }`}
+                            >
+                              {selected && (
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3">
+                                  <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                              )}
+                            </span>
+                            <span className={`text-[12px] ${selected ? 'font-semibold text-[#0B6E4F]' : 'text-[#5F6368]'}`}>
+                              {selected ? 'Dipilih' : 'Pilih'}
+                            </span>
+                          </div>
                           <div className="min-h-[20px]">
-                            {key === 'hemat' && (
-                              <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#E8F3EE] text-[#0B6E4F] text-[12px] font-medium">
+                            {key === 'hemat' && exceedsLimit && (
+                              <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#FFF4E0] text-[#8A5A00] text-[12px] font-semibold">
+                                Melewati batas
+                              </span>
+                            )}
+                            {key === 'hemat' && !exceedsLimit && defaultPref === 'hemat' && (
+                              <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#E8F3EE] text-[#0B6E4F] text-[12px] font-semibold">
                                 Sesuai preferensi
                               </span>
                             )}
@@ -200,35 +238,66 @@ export const GoRideFareSelection: React.FC = () => {
                   })}
                 </div>
 
-                {/* Strip Selisih */}
-                <div
-                  className={`w-full min-h-[36px] px-3 py-2 rounded-[8px] text-[12px] font-semibold flex items-center ${
-                    isE1 ? 'bg-[#FFF4E0] text-[#8A5A00]' : 'bg-[#E8F3EE] text-[#0B6E4F]'
-                  }`}
-                >
-                  {selectedTariff === 'hemat'
-                    ? `Hemat Rp${diffPrice}, jemput +${diffMin} menit`
-                    : `Lebih cepat ${diffMin} menit, selisih +Rp${diffPrice}`}
+                {/* Strip Selisih (Neutral/Amber for extra cost, easy-to-scan bold metrics) */}
+                <div className={`w-full min-h-[42px] px-3 py-2 rounded-[8px] border text-[13px] flex items-center gap-2 tabular-nums ${stripClass}`}>
+                  {selectedTariff === 'hemat' ? (
+                    <>
+                      <span>
+                        Hemat <strong>Rp{diffPrice}</strong>
+                      </span>
+                      <span className="opacity-45">|</span>
+                      <span>
+                        Waktu tunggu <strong>+{diffMin} menit</strong>
+                        {exceedsLimit ? ' (lewat batas)' : ''}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span>
+                        Tambah biaya <strong>+Rp{diffPrice}</strong>
+                      </span>
+                      <span className="opacity-45">|</span>
+                      <span>
+                        Lebih cepat <strong>{diffMin} menit</strong>
+                      </span>
+                    </>
+                  )}
                 </div>
 
-                {/* GoPay Row */}
+                {/* Shortcut: Jadikan Hemat default? */}
+                {selectedTariff === 'hemat' && defaultPref !== 'hemat' && (
+                  <div className="px-3 py-2 rounded-[8px] bg-[#F3F4F6] border border-dashed border-[#8D949E] flex items-center justify-between text-[12px]">
+                    <span>
+                      Jadikan <strong>Hemat</strong> default untuk GoRide?
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setDefaultPref('hemat')}
+                      className="px-2.5 py-1 rounded-[4px] bg-white border border-[#0B6E4F] text-[#0B6E4F] font-semibold"
+                    >
+                      Jadikan default
+                    </button>
+                  </div>
+                )}
+
+                {/* GoPay Row + Termasuk Promo */}
                 <div className="h-11 px-3 rounded-[8px] border border-[#E5E7EB] flex items-center justify-between text-[14px]">
                   <span>
                     <strong>GoPay</strong> <span className="text-[#5F6368]">• Rp150.000</span>
                   </span>
-                  <span className="text-[#5F6368]">›</span>
+                  <span className="text-[12px] text-[#5F6368]">Termasuk promo</span>
                 </div>
 
-                {/* Primary CTA */}
+                {/* Primary CTA with Confirmed Price */}
                 <button
                   onClick={handleOrder}
                   disabled={isOrdering}
-                  className="w-full h-12 rounded-[8px] bg-[#0B6E4F] hover:bg-[#09593F] text-white font-semibold text-[16px] flex items-center justify-center"
+                  className="w-full h-12 rounded-[8px] bg-[#0B6E4F] hover:bg-[#085940] shadow-[0_3px_10px_rgba(11,110,79,0.26)] text-white font-semibold text-[16px] flex items-center justify-center tabular-nums"
                 >
                   {isOrdering ? (
                     <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                   ) : (
-                    `Pesan GoRide ${chosen.label}`
+                    `Pesan GoRide ${chosen.label} • ${chosen.priceText}`
                   )}
                 </button>
               </>
@@ -248,10 +317,10 @@ export const GoRideFareSelection: React.FC = () => {
               <div>
                 <div className="text-[20px] font-bold">Tiba {chosen.eta} menit lagi</div>
                 <div className="text-[12px] text-[#5F6368]">
-                  GoRide {chosen.label} • {chosen.priceText}
+                  GoRide {chosen.label} • {chosen.priceText} (termasuk promo)
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-[4px] bg-[#E8F3EE] text-[#0B6E4F] text-[12px] font-medium">
+              <span className="px-2 py-0.5 rounded-[4px] bg-[#E8F3EE] text-[#0B6E4F] text-[12px] font-semibold">
                 Menuju lokasi
               </span>
             </div>
