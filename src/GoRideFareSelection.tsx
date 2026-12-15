@@ -3,12 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 /**
  * GoRide Fare Selection Hi-Fi Interactive Component
- * Framework: React + Framer Motion (motion.dev)
- * Target Frame: 360 x 800 dp
- * Language: Bahasa Indonesia
+ * Matches clean Figma Design System (360 x 800 dp, Inter, 8pt Grid)
+ * Left Card: Cepat | Right Card: Hemat (Equal Visual Weight)
  */
 
-// Design System Tokens (CSS Variables reference)
 export const TOKENS = {
   primary: '#0B6E4F',
   primarySubtle: '#E8F3EE',
@@ -20,106 +18,106 @@ export const TOKENS = {
   warningBg: '#FFF4E0',
   warningText: '#8A5A00',
   error: '#B3261E',
-  scrim: 'rgba(0, 0, 0, 0.40)',
 };
 
-// Motion Variants (Accessible with prefers-reduced-motion)
 const sheetVariants = {
-  hidden: { y: '100%', opacity: 0 },
+  hidden: { y: 48, opacity: 0 },
   visible: {
     y: 0,
     opacity: 1,
-    transition: { type: 'spring', damping: 28, stiffness: 300, duration: 0.3 }
+    transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
   },
-  exit: { y: '100%', opacity: 0, transition: { duration: 0.25 } }
+  exit: { y: 48, opacity: 0, transition: { duration: 0.2 } },
 };
 
-const cardMotionTransition = { duration: 0.15, ease: 'easeInOut' };
-
-export interface TariffOption {
-  id: 'hemat' | 'cepat';
-  name: string;
-  price: number;
-  priceFormatted: string;
-  pickupMins: number;
-  isPreferred?: boolean;
-}
+const cardTransition = { duration: 0.15, ease: 'easeInOut' };
 
 export const GoRideFareSelection: React.FC = () => {
-  const [selectedTariff, setSelectedTariff] = useState<'hemat' | 'cepat'>('hemat');
-  const [scenario, setScenario] = useState<'normal' | 'loading' | 'edge1' | 'driver'>('normal');
-  const [isLoadingOrder, setIsLoadingOrder] = useState<boolean>(false);
+  const [selectedTariff, setSelectedTariff] = useState<'cepat' | 'hemat'>('hemat');
+  const [scenario, setScenario] = useState<'normal' | 'loading' | 'edge1' | 'error' | 'driver'>('normal');
+  const [isOrdering, setIsOrdering] = useState(false);
 
-  const tariffData: Record<'hemat' | 'cepat', TariffOption> = {
-    hemat: {
-      id: 'hemat',
-      name: 'Hemat',
-      price: 7000,
-      priceFormatted: 'Rp7.000',
-      pickupMins: scenario === 'edge1' ? 12 : 6,
-      isPreferred: true,
-    },
-    cepat: {
-      id: 'cepat',
-      name: 'Cepat',
-      price: 11500,
-      priceFormatted: 'Rp11.500',
-      pickupMins: 4,
-      isPreferred: false,
-    },
+  const isE1 = scenario === 'edge1';
+  const fares = {
+    cepat: { label: 'Cepat', price: 11500, priceText: 'Rp11.500', eta: 4 },
+    hemat: { label: 'Hemat', price: 7000, priceText: 'Rp7.000', eta: isE1 ? 12 : 6 },
   };
 
-  const currentSelection = tariffData[selectedTariff];
-  const isE1 = scenario === 'edge1';
-  const priceDiff = tariffData.cepat.price - tariffData.hemat.price;
-  const timeDiff = tariffData.hemat.pickupMins - tariffData.cepat.pickupMins;
+  const diffPrice = (fares.cepat.price - fares.hemat.price).toLocaleString('id-ID');
+  const diffMin = fares.hemat.eta - fares.cepat.eta;
+  const chosen = fares[selectedTariff];
 
   const handleOrder = () => {
-    setIsLoadingOrder(true);
+    setIsOrdering(true);
     setTimeout(() => {
-      setIsLoadingOrder(false);
+      setIsOrdering(false);
       setScenario('driver');
-    }, 700);
+    }, 650);
+  };
+
+  const handleRetry = () => {
+    setScenario('loading');
+    setTimeout(() => setScenario('normal'), 850);
   };
 
   return (
-    <div className="relative w-[360px] h-[800px] bg-white rounded-[36px] overflow-hidden shadow-2xl flex flex-col font-sans border border-slate-700 select-none">
-      
+    <div className="relative w-[360px] h-[800px] bg-white rounded-[36px] overflow-hidden shadow-2xl flex flex-col font-['Inter',sans-serif] text-[#1A1A1A] select-none border border-[#2D333B]">
       {/* Status Bar */}
-      <div className="h-7 px-4 flex justify-between items-center text-[11px] font-semibold text-[#1A1A1A] z-20">
-        <span>08:15</span>
+      <div className="h-7 px-4 flex justify-between items-center text-[11px] font-semibold bg-white">
+        <span>07:45</span>
         <div className="flex items-center gap-1.5">
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"/></svg>
-          <div className="w-4 h-2.5 border border-[#1A1A1A] rounded-sm p-0.5"><div className="w-2.5 h-1.5 bg-[#1A1A1A] rounded-xs" /></div>
+          <span>5G</span>
+          <span>100%</span>
         </div>
       </div>
 
-      {/* Map Background Simulation */}
-      <div className="absolute inset-0 bg-[#E8ECE9] z-0">
-        <svg className="w-full h-full object-cover" viewBox="0 0 360 800" fill="none">
-          <path d="M20 70C50 60 110 80 90 150C70 220 10 210 20 70Z" fill="#D3E7D3"/>
-          <path d="M260 110C310 120 350 170 330 230C300 270 240 240 260 110Z" fill="#D3E7D3"/>
-          <path d="M-20 210H380" stroke="#FFFFFF" strokeWidth="14"/>
-          <path d="M120 10V380" stroke="#FFFFFF" strokeWidth="14"/>
-          <path d="M70 160L120 160L120 250L250 250L250 180" stroke="#0B6E4F" strokeWidth="6" strokeDasharray="4 4"/>
-          <circle cx="70" cy="160" r="8" fill="#0B6E4F"/>
-          <circle cx="250" cy="180" r="8" fill="#DC2626"/>
+      {/* Top Bar */}
+      <div className="h-[52px] px-4 flex items-center justify-between border-b border-[#F3F4F6] bg-white">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setScenario('normal')}
+            className="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center hover:bg-[#F3F4F6]"
+            aria-label="Kembali"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <span className="text-[16px] font-semibold">
+            {scenario === 'driver' ? 'Driver Ditemukan' : 'GoRide ke Kampus'}
+          </span>
+        </div>
+        {scenario !== 'driver' && (
+          <button
+            onClick={() => {
+              const next = isE1 ? 'normal' : 'edge1';
+              setScenario(next);
+              setSelectedTariff(next === 'edge1' ? 'cepat' : 'hemat');
+            }}
+            className="text-[12px] font-semibold text-[#0B6E4F]"
+          >
+            {isE1 ? 'Normal' : 'Simulasi E1'}
+          </button>
+        )}
+      </div>
+
+      {/* Clean Minimalist Geometric Map */}
+      <div className="flex-1 bg-[#F1F3F4] relative overflow-hidden">
+        <svg viewBox="0 0 360 280" fill="none" className="w-full h-full">
+          <rect width="360" height="280" fill="#F1F3F4" />
+          <rect x="16" y="16" width="90" height="64" rx="6" fill="#E8ECEF" />
+          <rect x="128" y="16" width="110" height="64" rx="6" fill="#E8ECEF" />
+          <rect x="260" y="16" width="84" height="80" rx="6" fill="#E2EDE7" />
+          <rect x="16" y="102" width="90" height="90" rx="6" fill="#E2EDE7" />
+          <rect x="128" y="102" width="110" height="90" rx="6" fill="#E8ECEF" />
+          <path d="M0 90H360M0 202H360M116 0V280M248 0V280" stroke="#FFFFFF" strokeWidth="10" />
+          <path d="M68 170H116V90H292" stroke="#0B6E4F" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="68" cy="170" r="6" fill="#0B6E4F" />
+          <circle cx="292" cy="90" r="6" fill="#1A1A1A" />
         </svg>
       </div>
 
-      {/* Floating Back Button */}
-      <button 
-        onClick={() => setScenario('normal')}
-        className="absolute top-9 left-4 z-30 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-[#1A1A1A] active:bg-[#F3F4F6]"
-      >
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-
-      {/* Scrim Overlay */}
-      <div className="absolute inset-0 bg-black/40 z-10 pointer-events-none" />
-
-      {/* Main Bottom Sheet (Sepertiga Bawah / Thumb Zone) */}
+      {/* Bottom Sheet */}
       <AnimatePresence mode="wait">
         {scenario !== 'driver' ? (
           <motion.div
@@ -128,205 +126,165 @@ export const GoRideFareSelection: React.FC = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="absolute bottom-0 inset-x-0 bg-white rounded-t-[16px] shadow-2xl p-4 pb-6 z-20 flex flex-col gap-3"
+            className="bg-white rounded-t-[16px] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] p-4 pt-2.5 flex flex-col gap-3 -mt-4 relative z-20"
           >
-            {/* Handle Bar */}
-            <div className="w-9 h-1 bg-gray-300 rounded-full mx-auto -mt-1 mb-1" />
+            <div className="w-9 h-1 bg-[#D1D5DB] rounded-full mx-auto" />
 
-            {/* Header info */}
-            <div className="flex justify-between items-baseline">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[16px] font-semibold text-[#1A1A1A]">Pilihan Tarif GoRide</span>
-                <span className="text-[12px] text-[#5F6368]">• 3.2 km</span>
+            <div>
+              <div className="text-[18px] font-semibold leading-6">Pilih Tarif</div>
+              <div className="text-[12px] text-[#5F6368]">Kost Raka → Kampus • 3,2 km</div>
+            </div>
+
+            {isE1 && (
+              <div className="bg-[#FFF4E0] text-[#8A5A00] rounded-[8px] px-3 py-2.5 text-[12px] leading-[17px]">
+                <strong>Jemput Hemat 12 menit</strong>, melewati batas +3 menit. Kami pilihkan Cepat.
               </div>
-              <button 
-                onClick={() => setScenario(isE1 ? 'normal' : 'edge1')}
-                className="text-[12px] font-semibold text-[#0B6E4F]"
-              >
-                {isE1 ? 'Kembali Normal' : 'Simulasi E1'}
-              </button>
-            </div>
+            )}
 
-            {/* Warning Banner for Edge Case E1 */}
-            <AnimatePresence>
-              {isE1 && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="bg-[#FFF4E0] border border-[#FCD34D] rounded-lg p-2.5 flex items-start gap-2 text-[11px] text-[#8A5A00] leading-4"
+            {scenario === 'error' ? (
+              <div className="py-5 flex flex-col items-center text-center gap-3">
+                <div className="text-[14px] text-[#5F6368]">
+                  Harga belum bisa dimuat. Periksa sinyal, lalu coba lagi.
+                </div>
+                <button
+                  onClick={handleRetry}
+                  className="w-full h-12 rounded-[8px] bg-[#0B6E4F] text-white font-semibold text-[16px]"
                 >
-                  <svg className="w-4 h-4 shrink-0 mt-0.5 text-[#8A5A00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                    <line x1="12" y1="9" x2="12" y2="13"/>
-                    <line x1="12" y1="17" x2="12.01" y2="17"/>
-                  </svg>
-                  <span><strong>Jemput Hemat 12 mnt</strong> melewati batas +3 mnt. Kami pilihkan Cepat. (Hemat tetap bisa dipilih).</span>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  Coba lagi
+                </button>
+              </div>
+            ) : (
+              <>
+                {/* 2 Equal-Weight Cards (Left: Cepat, Right: Hemat) */}
+                <div className="grid grid-cols-2 gap-2">
+                  {(['cepat', 'hemat'] as const).map((key) => {
+                    const item = fares[key];
+                    const selected = selectedTariff === key;
+                    return (
+                      <motion.button
+                        key={key}
+                        type="button"
+                        onClick={() => setSelectedTariff(key)}
+                        animate={{
+                          borderColor: selected ? '#0B6E4F' : '#8D949E',
+                          borderWidth: selected ? 2 : 1,
+                        }}
+                        transition={cardTransition}
+                        className="bg-white rounded-[8px] p-3 min-h-[132px] flex flex-col justify-between text-left cursor-pointer"
+                      >
+                        <div>
+                          <div className="text-[16px] font-semibold text-[#1A1A1A]">{item.label}</div>
+                          <div className="text-[20px] font-semibold text-[#1A1A1A] leading-7 mt-0.5">
+                            {item.priceText}
+                          </div>
+                          <div className="text-[12px] text-[#5F6368] mt-0.5">Jemput {item.eta} menit</div>
+                        </div>
+                        <div className="mt-3 flex flex-col items-start gap-1.5">
+                          <span
+                            className={`w-5 h-5 rounded-full border-[1.5px] flex items-center justify-center ${
+                              selected ? 'border-[#0B6E4F] bg-[#0B6E4F]' : 'border-[#8D949E] bg-white'
+                            }`}
+                          >
+                            {selected && <span className="w-[7px] h-[7px] rounded-full bg-white" />}
+                          </span>
+                          <div className="min-h-[20px]">
+                            {key === 'hemat' && (
+                              <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#E8F3EE] text-[#0B6E4F] text-[12px] font-medium">
+                                Sesuai preferensi
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </motion.button>
+                    );
+                  })}
+                </div>
 
-            {/* Organism: 2 Kartu Opsi Tarif Sejajar (Equal Weight 50-50) */}
-            <div className="grid grid-cols-2 gap-2 w-full">
-              
-              {/* Kartu Hemat */}
-              <motion.div
-                onClick={() => setSelectedTariff('hemat')}
-                whileTap={{ scale: 0.985 }}
-                animate={{
-                  borderColor: selectedTariff === 'hemat' ? '#0B6E4F' : '#8D949E',
-                  borderWidth: selectedTariff === 'hemat' ? 2 : 1,
-                }}
-                transition={cardMotionTransition}
-                className="relative bg-white rounded-lg p-2 flex flex-col justify-between min-h-[104px] cursor-pointer"
-              >
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-[16px] font-semibold text-[#1A1A1A]">Hemat</span>
-                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
-                    selectedTariff === 'hemat' ? 'border-[#0B6E4F]' : 'border-[#8D949E]'
-                  }`}>
-                    {selectedTariff === 'hemat' && <div className="w-2.5 h-2.5 rounded-full bg-[#0B6E4F]" />}
-                  </div>
+                {/* Strip Selisih */}
+                <div
+                  className={`w-full min-h-[36px] px-3 py-2 rounded-[8px] text-[12px] font-semibold flex items-center ${
+                    isE1 ? 'bg-[#FFF4E0] text-[#8A5A00]' : 'bg-[#E8F3EE] text-[#0B6E4F]'
+                  }`}
+                >
+                  {selectedTariff === 'hemat'
+                    ? `Hemat Rp${diffPrice}, jemput +${diffMin} menit`
+                    : `Lebih cepat ${diffMin} menit, selisih +Rp${diffPrice}`}
                 </div>
-                <div className="text-[20px] font-semibold text-[#1A1A1A]">{tariffData.hemat.priceFormatted}</div>
-                <div className="text-[12px] text-[#5F6368] flex items-center gap-1">
-                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span>Jemput {tariffData.hemat.pickupMins} mnt</span>
-                </div>
-                <div className="mt-1 min-h-[18px]">
-                  <span className="inline-block text-[10px] font-semibold text-[#0B6E4F] bg-[#E8F3EE] px-1.5 py-0.5 rounded">
-                    Sesuai preferensi
+
+                {/* GoPay Row */}
+                <div className="h-11 px-3 rounded-[8px] border border-[#E5E7EB] flex items-center justify-between text-[14px]">
+                  <span>
+                    <strong>GoPay</strong> <span className="text-[#5F6368]">• Rp150.000</span>
                   </span>
+                  <span className="text-[#5F6368]">›</span>
                 </div>
-              </motion.div>
 
-              {/* Kartu Cepat */}
-              <motion.div
-                onClick={() => setSelectedTariff('cepat')}
-                whileTap={{ scale: 0.985 }}
-                animate={{
-                  borderColor: selectedTariff === 'cepat' ? '#0B6E4F' : '#8D949E',
-                  borderWidth: selectedTariff === 'cepat' ? 2 : 1,
-                }}
-                transition={cardMotionTransition}
-                className="relative bg-white rounded-lg p-2 flex flex-col justify-between min-h-[104px] cursor-pointer"
-              >
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-[16px] font-semibold text-[#1A1A1A]">Cepat</span>
-                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
-                    selectedTariff === 'cepat' ? 'border-[#0B6E4F]' : 'border-[#8D949E]'
-                  }`}>
-                    {selectedTariff === 'cepat' && <div className="w-2.5 h-2.5 rounded-full bg-[#0B6E4F]" />}
-                  </div>
-                </div>
-                <div className="text-[20px] font-semibold text-[#1A1A1A]">{tariffData.cepat.priceFormatted}</div>
-                <div className="text-[12px] text-[#5F6368] flex items-center gap-1">
-                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span>Jemput {tariffData.cepat.pickupMins} mnt</span>
-                </div>
-                <div className="mt-1 min-h-[18px]" />
-              </motion.div>
-
-            </div>
-
-            {/* Molekul: Strip Selisih (Varian Normal & Warning) */}
-            <motion.div
-              animate={{
-                backgroundColor: isE1 && selectedTariff === 'hemat' ? '#FFF4E0' : '#E8F3EE',
-                color: isE1 && selectedTariff === 'hemat' ? '#8A5A00' : '#0B6E4F',
-              }}
-              className="w-full min-h-[36px] rounded-lg px-3 py-2 flex items-center gap-2 text-[13px] font-medium transition-colors"
-            >
-              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              <span>
-                {selectedTariff === 'hemat'
-                  ? `Hemat Rp${priceDiff.toLocaleString('id-ID')}, jemput +${timeDiff} menit`
-                  : `Lebih cepat ${timeDiff} menit, selisih +Rp${priceDiff.toLocaleString('id-ID')}`}
-              </span>
-            </motion.div>
-
-            {/* Payment & Promo Bar */}
-            <div className="flex justify-between items-center text-[11px] text-[#5F6368] px-1">
-              <div>GoPay • <strong className="text-[#1A1A1A]">Rp54.200</strong></div>
-              <div className="text-[#0B6E4F] font-semibold cursor-pointer">Promo 10% aktif ›</div>
-            </div>
-
-            {/* Primary Action Button */}
-            <motion.button
-              whileTap={{ scale: 0.98 }}
-              onClick={handleOrder}
-              disabled={isLoadingOrder}
-              className="w-full h-12 min-h-[48px] rounded-lg bg-[#0B6E4F] hover:bg-[#08523A] active:bg-[#063B29] text-white font-semibold text-[16px] flex items-center justify-center relative overflow-hidden"
-            >
-              {isLoadingOrder ? (
-                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              ) : (
-                <span>Pesan GoRide {currentSelection.name}</span>
-              )}
-            </motion.button>
+                {/* Primary CTA */}
+                <button
+                  onClick={handleOrder}
+                  disabled={isOrdering}
+                  className="w-full h-12 rounded-[8px] bg-[#0B6E4F] hover:bg-[#09593F] text-white font-semibold text-[16px] flex items-center justify-center"
+                >
+                  {isOrdering ? (
+                    <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  ) : (
+                    `Pesan GoRide ${chosen.label}`
+                  )}
+                </button>
+              </>
+            )}
           </motion.div>
         ) : (
-          /* Layar 5: Driver Ditemukan Bottom Sheet */
           <motion.div
             key="driver-sheet"
             variants={sheetVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="absolute bottom-0 inset-x-0 bg-white rounded-t-[16px] shadow-2xl p-4 pb-6 z-20 flex flex-col gap-3"
+            className="bg-white rounded-t-[16px] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] p-4 pt-2.5 flex flex-col gap-3 -mt-4 relative z-20"
           >
-            <div className="w-9 h-1 bg-gray-300 rounded-full mx-auto -mt-1 mb-1" />
-
-            <div className="flex justify-between items-center">
+            <div className="w-9 h-1 bg-[#D1D5DB] rounded-full mx-auto" />
+            <div className="flex justify-between items-baseline">
               <div>
-                <span className="text-[11px] font-semibold text-[#0B6E4F] bg-[#E8F3EE] px-2 py-0.5 rounded">Driver menuju lokasimu</span>
-                <div className="text-[20px] font-bold text-[#1A1A1A] mt-0.5">Tiba dalam 4 menit</div>
+                <div className="text-[20px] font-bold">Tiba {chosen.eta} menit lagi</div>
+                <div className="text-[12px] text-[#5F6368]">
+                  GoRide {chosen.label} • {chosen.priceText}
+                </div>
               </div>
-              <div className="text-right">
-                <div className="text-[11px] text-[#5F6368]">Tarif Terpilih</div>
-                <div className="text-[16px] font-bold text-[#0B6E4F]">{currentSelection.priceFormatted}</div>
-              </div>
+              <span className="px-2 py-0.5 rounded-[4px] bg-[#E8F3EE] text-[#0B6E4F] text-[12px] font-medium">
+                Menuju lokasi
+              </span>
             </div>
 
-            {/* Kartu Driver */}
-            <div className="bg-white border border-[#E5E7EB] rounded-lg p-3 flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-[#E5E7EB] border-2 border-[#E8F3EE] flex items-center justify-center text-gray-500 font-bold">
-                BS
+            <div className="border border-[#E5E7EB] rounded-[8px] p-3.5 flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-[#F3F4F6] flex items-center justify-center font-semibold text-[#5F6368]">
+                AP
               </div>
               <div className="flex-1">
-                <div className="flex justify-between items-baseline">
-                  <span className="font-semibold text-[15px] text-[#1A1A1A]">Budi Santoso</span>
-                  <span className="text-[13px] font-bold text-[#D97706]">★ 4.9</span>
+                <div className="flex justify-between">
+                  <span className="font-semibold text-[16px]">Ahmad Pratama</span>
+                  <span className="text-[12px] font-semibold">★ 4.9</span>
                 </div>
-                <div className="font-bold text-[14px] text-[#1A1A1A] tracking-wider">B 1234 GJK</div>
-                <div className="text-[12px] text-[#5F6368]">Honda Vario 125 • Hitam</div>
+                <div className="text-[14px] font-semibold">B 4821 KLM</div>
+                <div className="text-[12px] text-[#5F6368]">Honda Beat • Hitam</div>
               </div>
             </div>
 
-            {/* Savings Banner */}
-            <div className="bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg p-3 text-[12px] text-[#166534] leading-5">
-              <strong>Hebat!</strong> Kamu <strong>hemat Rp4.500</strong> di perjalanan ini dan <strong>Rp36.000</strong> bulan ini dengan opsi Hemat.
+            <div className="bg-[#E8F3EE] text-[#0B6E4F] rounded-[8px] px-3.5 py-3 text-[14px] leading-5">
+              Kamu hemat <strong>Rp4.500</strong> di perjalanan ini dan <strong>Rp36.000</strong> bulan ini.
             </div>
 
-            {/* Dual Action Buttons */}
-            <div className="grid grid-cols-2 gap-2 mt-1">
-              <button 
-                onClick={() => alert('Membuka chat...')}
-                className="h-12 min-h-[48px] rounded-lg border-[1.5px] border-[#0B6E4F] text-[#0B6E4F] font-semibold text-[15px] flex items-center justify-center active:bg-[#E8F3EE]"
-              >
+            <div className="grid grid-cols-2 gap-2.5">
+              <button className="h-12 rounded-[8px] border-[1.5px] border-[#0B6E4F] text-[#0B6E4F] font-semibold text-[16px]">
                 Hubungi
               </button>
-              <button 
-                onClick={() => alert('Melacak rute driver...')}
-                className="h-12 min-h-[48px] rounded-lg bg-[#0B6E4F] text-white font-semibold text-[15px] flex items-center justify-center active:bg-[#08523A]"
-              >
+              <button className="h-12 rounded-[8px] bg-[#0B6E4F] text-white font-semibold text-[16px]">
                 Lacak
               </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-
     </div>
   );
 };
